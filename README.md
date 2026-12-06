@@ -40,7 +40,7 @@ Tipos de cliente escondidos en los datos: **persuadibles**, **seguros**, **causa
 - [ ] Ingesta de tasas SBS con Playwright
 - [ ] Pipeline raw → clean → features con calidad de datos
 - [x] Diseño y análisis de A/B (poder, MDE, SRM, CUPED, guardrails, peeking)
-- [ ] Inferencia causal
+- [x] Inferencia causal (DiD con event study, propensity score IPW/matching, variables instrumentales 2SLS)
 - [ ] Uplift
 - [ ] Web en Vercel + tests E2E
 
