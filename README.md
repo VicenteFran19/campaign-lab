@@ -41,7 +41,7 @@ Tipos de cliente escondidos en los datos: **persuadibles**, **seguros**, **causa
 - [ ] Pipeline raw → clean → features con calidad de datos
 - [x] Diseño y análisis de A/B (poder, MDE, SRM, CUPED, guardrails, peeking)
 - [x] Inferencia causal (DiD con event study, propensity score IPW/matching, variables instrumentales 2SLS)
-- [ ] Uplift
+- [x] Uplift (S/T/X-learners, curva Qini, comparación con modelo de respuesta)
 - [ ] Web en Vercel + tests E2E
 
 ## Uso
