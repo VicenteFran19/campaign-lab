@@ -175,3 +175,48 @@ def resultados_potenciales(cfg: dict, cl: pd.DataFrame, rng: np.random.Generator
         "mora_1": act1 & (u_mora < p_mora1),
         "tau_trx_mes": tau_trx,
     })
+
+
+
+def observar(po: pd.DataFrame, tratado: np.ndarray) -> pd.DataFrame:
+    """Aplica la asignación: cada cliente revela solo un resultado potencial."""
+    t = tratado.astype(bool)
+    activa = np.where(t, po.activa_1, po.activa_0)
+    return pd.DataFrame({
+        "cliente_id": po.cliente_id,
+        "activa_90d": activa,
+        "facturacion_90d": np.where(activa, po.facturacion_si_activa, 0.0),
+        "mora_30_90d": np.where(t, po.mora_1, po.mora_0),
+        "opt_out": np.where(t, po.opt_out_1, po.opt_out_0),
+    })
+
+
+# ---------------------------------------------------------------------------
+# Panel de transacciones (base para CUPED y DiD)
+# ---------------------------------------------------------------------------
+
+def generar_panel(cfg: dict, cl: pd.DataFrame, po: pd.DataFrame,
+                  tratado_b: np.ndarray, rng: np.random.Generator) -> pd.DataFrame:
+    meses = cfg["panel"]["meses"]
+    inicio = cfg["panel"]["mes_inicio_campana"]
+    n = len(cl)
+
+    lam_base = (6 + 4 * cl.usa_app + 2 * np.log(cl.ingreso_mensual / 2200)).clip(lower=1).to_numpy()
+    lam_cliente = lam_base * rng.gamma(4, 0.25, n)  # heterogeneidad persistente
+    efecto_region = {"Lima": 1.0, "Norte": -0.5, "Sur": -0.3, "Centro": -0.8, "Oriente": -1.2}
+    off_region = cl.region.map(efecto_region).to_numpy()
+    ticket = cl.ingreso_mensual.to_numpy() * 0.02
+
+    filas = []
+    for m in range(1, meses + 1):
+        tendencia = 0.15 * m                      # tendencia común (tendencias paralelas)
+        estacional = 1.5 if m == 12 else 0.0      # diciembre
+        post = m >= inicio
+        efecto = np.where(tratado_b & post, po.tau_trx_mes.to_numpy(), 0.0)
+        lam = np.clip(lam_cliente + off_region + tendencia + estacional + efecto, 0.1, None)
+        n_trx = rng.poisson(lam)
+        monto = np.round(n_trx * ticket * rng.lognormal(0, 0.2, n), 2)
+        filas.append(pd.DataFrame({
+            "cliente_id": cl.cliente_id, "mes": m, "n_transacciones": n_trx, "monto_transacciones": monto,
+        }))
+    return pd.concat(filas, ignore_index=True)
