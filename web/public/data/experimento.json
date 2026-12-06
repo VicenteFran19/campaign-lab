@@ -1,0 +1,56 @@
+{
+ "srm": {
+  "prop_control_observada": 0.0995,
+  "p_valor": 0.59816,
+  "ok": true
+ },
+ "activacion": {
+  "control": 0.18382,
+  "tratamiento": 0.20261,
+  "diferencia": 0.01879,
+  "ic_inf": 0.01074,
+  "ic_sup": 0.02684,
+  "z": 4.4405,
+  "p_valor": 1e-05
+ },
+ "activacion_cuped": {
+  "theta": 8e-05,
+  "diferencia_sin_cuped": 0.01879,
+  "se_sin_cuped": 0.00411,
+  "diferencia_cuped": 0.01837,
+  "se_cuped": 0.00401,
+  "ic_inf": 0.01052,
+  "ic_sup": 0.02623,
+  "reduccion_varianza": 0.04785
+ },
+ "facturacion_cuped": {
+  "theta": 1.37822,
+  "diferencia_sin_cuped": 77.90351,
+  "se_sin_cuped": 36.92449,
+  "diferencia_cuped": 70.50808,
+  "se_cuped": 33.81794,
+  "ic_inf": 4.22614,
+  "ic_sup": 136.79002,
+  "reduccion_varianza": 0.16119
+ },
+ "guardrails": {
+  "mora_30_90d": {
+   "control": 0.01075,
+   "tratamiento": 0.01127,
+   "diferencia": 0.00052,
+   "ic_inf": -0.00162,
+   "ic_sup": 0.00266,
+   "z": 0.46529,
+   "p_valor": 0.64172
+  },
+  "opt_out": {
+   "control": 0.01075,
+   "tratamiento": 0.02191,
+   "diferencia": 0.01116,
+   "ic_inf": 0.00892,
+   "ic_sup": 0.0134,
+   "z": 7.39955,
+   "p_valor": 0.0
+  }
+ }
+}

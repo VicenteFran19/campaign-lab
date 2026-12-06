@@ -1,0 +1,32 @@
+[
+ {
+  "escenario": "A_experimento",
+  "clientes": 100000,
+  "tratados": 90050.0,
+  "activacion_tratados": 0.20261,
+  "activacion_no_tratados": 0.18382,
+  "diferencia_simple": 0.01879,
+  "opt_out_tratados": 0.02191,
+  "opt_out_no_tratados": 0.01075
+ },
+ {
+  "escenario": "C_ejecutivos",
+  "clientes": 100000,
+  "tratados": 30436.0,
+  "activacion_tratados": 0.28847,
+  "activacion_no_tratados": 0.14124,
+  "diferencia_simple": 0.14724,
+  "opt_out_tratados": 0.01932,
+  "opt_out_no_tratados": 0.00973
+ },
+ {
+  "escenario": "D_recordatorio_sms",
+  "clientes": 100000,
+  "tratados": 27516.0,
+  "activacion_tratados": 0.21566,
+  "activacion_no_tratados": 0.17567,
+  "diferencia_simple": 0.03999,
+  "opt_out_tratados": 0.02206,
+  "opt_out_no_tratados": 0.0094
+ }
+]

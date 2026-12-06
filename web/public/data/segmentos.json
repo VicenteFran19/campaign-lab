@@ -1,0 +1,242 @@
+[
+ {
+  "segmento": "preferente",
+  "rango_edad": "18-29",
+  "usa_app": true,
+  "clientes": 3443,
+  "activacion_campana": 0.54755,
+  "activacion_control": 0.48066,
+  "efecto_observado": 0.06689,
+  "clientes_control": 362
+ },
+ {
+  "segmento": "preferente",
+  "rango_edad": "60+",
+  "usa_app": false,
+  "clientes": 219,
+  "activacion_campana": 0.19895,
+  "activacion_control": 0.14286,
+  "efecto_observado": 0.0561,
+  "clientes_control": 28
+ },
+ {
+  "segmento": "emprendedor",
+  "rango_edad": "45-59",
+  "usa_app": false,
+  "clientes": 1784,
+  "activacion_campana": 0.09319,
+  "activacion_control": 0.05229,
+  "efecto_observado": 0.04091,
+  "clientes_control": 153
+ },
+ {
+  "segmento": "emprendedor",
+  "rango_edad": "18-29",
+  "usa_app": true,
+  "clientes": 4360,
+  "activacion_campana": 0.26444,
+  "activacion_control": 0.22366,
+  "efecto_observado": 0.04079,
+  "clientes_control": 465
+ },
+ {
+  "segmento": "masivo",
+  "rango_edad": "18-29",
+  "usa_app": true,
+  "clientes": 14149,
+  "activacion_campana": 0.22437,
+  "activacion_control": 0.18665,
+  "efecto_observado": 0.03772,
+  "clientes_control": 1393
+ },
+ {
+  "segmento": "emprendedor",
+  "rango_edad": "30-44",
+  "usa_app": false,
+  "clientes": 1819,
+  "activacion_campana": 0.12032,
+  "activacion_control": 0.09474,
+  "efecto_observado": 0.02558,
+  "clientes_control": 190
+ },
+ {
+  "segmento": "emprendedor",
+  "rango_edad": "18-29",
+  "usa_app": false,
+  "clientes": 417,
+  "activacion_campana": 0.12,
+  "activacion_control": 0.09524,
+  "efecto_observado": 0.02476,
+  "clientes_control": 42
+ },
+ {
+  "segmento": "masivo",
+  "rango_edad": "45-59",
+  "usa_app": true,
+  "clientes": 10961,
+  "activacion_campana": 0.12549,
+  "activacion_control": 0.10075,
+  "efecto_observado": 0.02475,
+  "clientes_control": 1072
+ },
+ {
+  "segmento": "masivo",
+  "rango_edad": "45-59",
+  "usa_app": false,
+  "clientes": 5630,
+  "activacion_campana": 0.0734,
+  "activacion_control": 0.04982,
+  "efecto_observado": 0.02358,
+  "clientes_control": 562
+ },
+ {
+  "segmento": "emprendedor",
+  "rango_edad": "60+",
+  "usa_app": false,
+  "clientes": 384,
+  "activacion_campana": 0.02035,
+  "activacion_control": 0.0,
+  "efecto_observado": 0.02035,
+  "clientes_control": 40
+ },
+ {
+  "segmento": "masivo",
+  "rango_edad": "30-44",
+  "usa_app": false,
+  "clientes": 5791,
+  "activacion_campana": 0.10048,
+  "activacion_control": 0.08054,
+  "efecto_observado": 0.01994,
+  "clientes_control": 596
+ },
+ {
+  "segmento": "emprendedor",
+  "rango_edad": "30-44",
+  "usa_app": true,
+  "clientes": 7503,
+  "activacion_campana": 0.20603,
+  "activacion_control": 0.18668,
+  "efecto_observado": 0.01934,
+  "clientes_control": 766
+ },
+ {
+  "segmento": "masivo",
+  "rango_edad": "18-29",
+  "usa_app": false,
+  "clientes": 1508,
+  "activacion_campana": 0.12243,
+  "activacion_control": 0.10417,
+  "efecto_observado": 0.01827,
+  "clientes_control": 144
+ },
+ {
+  "segmento": "masivo",
+  "rango_edad": "60+",
+  "usa_app": true,
+  "clientes": 1078,
+  "activacion_campana": 0.12127,
+  "activacion_control": 0.10476,
+  "efecto_observado": 0.01651,
+  "clientes_control": 105
+ },
+ {
+  "segmento": "masivo",
+  "rango_edad": "30-44",
+  "usa_app": true,
+  "clientes": 24471,
+  "activacion_campana": 0.16541,
+  "activacion_control": 0.15308,
+  "efecto_observado": 0.01233,
+  "clientes_control": 2417
+ },
+ {
+  "segmento": "preferente",
+  "rango_edad": "45-59",
+  "usa_app": true,
+  "clientes": 3010,
+  "activacion_campana": 0.39546,
+  "activacion_control": 0.3871,
+  "efecto_observado": 0.00836,
+  "clientes_control": 279
+ },
+ {
+  "segmento": "emprendedor",
+  "rango_edad": "45-59",
+  "usa_app": true,
+  "clientes": 3401,
+  "activacion_campana": 0.15596,
+  "activacion_control": 0.15186,
+  "efecto_observado": 0.0041,
+  "clientes_control": 349
+ },
+ {
+  "segmento": "masivo",
+  "rango_edad": "60+",
+  "usa_app": false,
+  "clientes": 1295,
+  "activacion_campana": 0.02553,
+  "activacion_control": 0.025,
+  "efecto_observado": 0.00053,
+  "clientes_control": 120
+ },
+ {
+  "segmento": "preferente",
+  "rango_edad": "30-44",
+  "usa_app": true,
+  "clientes": 6152,
+  "activacion_campana": 0.46105,
+  "activacion_control": 0.47011,
+  "efecto_observado": -0.00906,
+  "clientes_control": 619
+ },
+ {
+  "segmento": "preferente",
+  "rango_edad": "45-59",
+  "usa_app": false,
+  "clientes": 887,
+  "activacion_campana": 0.25958,
+  "activacion_control": 0.26923,
+  "efecto_observado": -0.00965,
+  "clientes_control": 78
+ },
+ {
+  "segmento": "preferente",
+  "rango_edad": "30-44",
+  "usa_app": false,
+  "clientes": 864,
+  "activacion_campana": 0.32391,
+  "activacion_control": 0.37209,
+  "efecto_observado": -0.04819,
+  "clientes_control": 86
+ },
+ {
+  "segmento": "preferente",
+  "rango_edad": "60+",
+  "usa_app": true,
+  "clientes": 313,
+  "activacion_campana": 0.31469,
+  "activacion_control": 0.37037,
+  "efecto_observado": -0.05569,
+  "clientes_control": 27
+ },
+ {
+  "segmento": "emprendedor",
+  "rango_edad": "60+",
+  "usa_app": true,
+  "clientes": 356,
+  "activacion_campana": 0.10592,
+  "activacion_control": 0.17143,
+  "efecto_observado": -0.06551,
+  "clientes_control": 35
+ },
+ {
+  "segmento": "preferente",
+  "rango_edad": "18-29",
+  "usa_app": false,
+  "clientes": 205,
+  "activacion_campana": 0.26776,
+  "activacion_control": 0.45455,
+  "efecto_observado": -0.18679,
+  "clientes_control": 22
+ }
+]

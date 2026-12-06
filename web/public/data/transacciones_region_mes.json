@@ -1,0 +1,422 @@
+[
+ {
+  "region": "Centro",
+  "region_piloto": false,
+  "mes": 1,
+  "transacciones_promedio": 9.11818,
+  "clientes": 11863
+ },
+ {
+  "region": "Centro",
+  "region_piloto": false,
+  "mes": 2,
+  "transacciones_promedio": 9.25289,
+  "clientes": 11863
+ },
+ {
+  "region": "Centro",
+  "region_piloto": false,
+  "mes": 3,
+  "transacciones_promedio": 9.44938,
+  "clientes": 11863
+ },
+ {
+  "region": "Centro",
+  "region_piloto": false,
+  "mes": 4,
+  "transacciones_promedio": 9.65574,
+  "clientes": 11863
+ },
+ {
+  "region": "Centro",
+  "region_piloto": false,
+  "mes": 5,
+  "transacciones_promedio": 9.69755,
+  "clientes": 11863
+ },
+ {
+  "region": "Centro",
+  "region_piloto": false,
+  "mes": 6,
+  "transacciones_promedio": 9.85231,
+  "clientes": 11863
+ },
+ {
+  "region": "Centro",
+  "region_piloto": false,
+  "mes": 7,
+  "transacciones_promedio": 9.96375,
+  "clientes": 11863
+ },
+ {
+  "region": "Centro",
+  "region_piloto": false,
+  "mes": 8,
+  "transacciones_promedio": 10.17019,
+  "clientes": 11863
+ },
+ {
+  "region": "Centro",
+  "region_piloto": false,
+  "mes": 9,
+  "transacciones_promedio": 10.33111,
+  "clientes": 11863
+ },
+ {
+  "region": "Centro",
+  "region_piloto": false,
+  "mes": 10,
+  "transacciones_promedio": 10.49987,
+  "clientes": 11863
+ },
+ {
+  "region": "Centro",
+  "region_piloto": false,
+  "mes": 11,
+  "transacciones_promedio": 10.64351,
+  "clientes": 11863
+ },
+ {
+  "region": "Centro",
+  "region_piloto": false,
+  "mes": 12,
+  "transacciones_promedio": 12.2566,
+  "clientes": 11863
+ },
+ {
+  "region": "Lima",
+  "region_piloto": false,
+  "mes": 1,
+  "transacciones_promedio": 10.94335,
+  "clientes": 44821
+ },
+ {
+  "region": "Lima",
+  "region_piloto": false,
+  "mes": 2,
+  "transacciones_promedio": 11.10009,
+  "clientes": 44821
+ },
+ {
+  "region": "Lima",
+  "region_piloto": false,
+  "mes": 3,
+  "transacciones_promedio": 11.1954,
+  "clientes": 44821
+ },
+ {
+  "region": "Lima",
+  "region_piloto": false,
+  "mes": 4,
+  "transacciones_promedio": 11.37241,
+  "clientes": 44821
+ },
+ {
+  "region": "Lima",
+  "region_piloto": false,
+  "mes": 5,
+  "transacciones_promedio": 11.52422,
+  "clientes": 44821
+ },
+ {
+  "region": "Lima",
+  "region_piloto": false,
+  "mes": 6,
+  "transacciones_promedio": 11.66723,
+  "clientes": 44821
+ },
+ {
+  "region": "Lima",
+  "region_piloto": false,
+  "mes": 7,
+  "transacciones_promedio": 11.84244,
+  "clientes": 44821
+ },
+ {
+  "region": "Lima",
+  "region_piloto": false,
+  "mes": 8,
+  "transacciones_promedio": 11.93521,
+  "clientes": 44821
+ },
+ {
+  "region": "Lima",
+  "region_piloto": false,
+  "mes": 9,
+  "transacciones_promedio": 12.12171,
+  "clientes": 44821
+ },
+ {
+  "region": "Lima",
+  "region_piloto": false,
+  "mes": 10,
+  "transacciones_promedio": 12.27074,
+  "clientes": 44821
+ },
+ {
+  "region": "Lima",
+  "region_piloto": false,
+  "mes": 11,
+  "transacciones_promedio": 12.41898,
+  "clientes": 44821
+ },
+ {
+  "region": "Lima",
+  "region_piloto": false,
+  "mes": 12,
+  "transacciones_promedio": 14.06671,
+  "clientes": 44821
+ },
+ {
+  "region": "Norte",
+  "region_piloto": true,
+  "mes": 1,
+  "transacciones_promedio": 9.45214,
+  "clientes": 20153
+ },
+ {
+  "region": "Norte",
+  "region_piloto": true,
+  "mes": 2,
+  "transacciones_promedio": 9.5364,
+  "clientes": 20153
+ },
+ {
+  "region": "Norte",
+  "region_piloto": true,
+  "mes": 3,
+  "transacciones_promedio": 9.72565,
+  "clientes": 20153
+ },
+ {
+  "region": "Norte",
+  "region_piloto": true,
+  "mes": 4,
+  "transacciones_promedio": 9.87163,
+  "clientes": 20153
+ },
+ {
+  "region": "Norte",
+  "region_piloto": true,
+  "mes": 5,
+  "transacciones_promedio": 10.0461,
+  "clientes": 20153
+ },
+ {
+  "region": "Norte",
+  "region_piloto": true,
+  "mes": 6,
+  "transacciones_promedio": 10.21079,
+  "clientes": 20153
+ },
+ {
+  "region": "Norte",
+  "region_piloto": true,
+  "mes": 7,
+  "transacciones_promedio": 10.33628,
+  "clientes": 20153
+ },
+ {
+  "region": "Norte",
+  "region_piloto": true,
+  "mes": 8,
+  "transacciones_promedio": 10.47412,
+  "clientes": 20153
+ },
+ {
+  "region": "Norte",
+  "region_piloto": true,
+  "mes": 9,
+  "transacciones_promedio": 11.28879,
+  "clientes": 20153
+ },
+ {
+  "region": "Norte",
+  "region_piloto": true,
+  "mes": 10,
+  "transacciones_promedio": 11.42624,
+  "clientes": 20153
+ },
+ {
+  "region": "Norte",
+  "region_piloto": true,
+  "mes": 11,
+  "transacciones_promedio": 11.59941,
+  "clientes": 20153
+ },
+ {
+  "region": "Norte",
+  "region_piloto": true,
+  "mes": 12,
+  "transacciones_promedio": 13.21694,
+  "clientes": 20153
+ },
+ {
+  "region": "Oriente",
+  "region_piloto": false,
+  "mes": 1,
+  "transacciones_promedio": 8.78908,
+  "clientes": 8060
+ },
+ {
+  "region": "Oriente",
+  "region_piloto": false,
+  "mes": 2,
+  "transacciones_promedio": 8.92754,
+  "clientes": 8060
+ },
+ {
+  "region": "Oriente",
+  "region_piloto": false,
+  "mes": 3,
+  "transacciones_promedio": 9.07506,
+  "clientes": 8060
+ },
+ {
+  "region": "Oriente",
+  "region_piloto": false,
+  "mes": 4,
+  "transacciones_promedio": 9.21948,
+  "clientes": 8060
+ },
+ {
+  "region": "Oriente",
+  "region_piloto": false,
+  "mes": 5,
+  "transacciones_promedio": 9.40186,
+  "clientes": 8060
+ },
+ {
+  "region": "Oriente",
+  "region_piloto": false,
+  "mes": 6,
+  "transacciones_promedio": 9.54417,
+  "clientes": 8060
+ },
+ {
+  "region": "Oriente",
+  "region_piloto": false,
+  "mes": 7,
+  "transacciones_promedio": 9.68685,
+  "clientes": 8060
+ },
+ {
+  "region": "Oriente",
+  "region_piloto": false,
+  "mes": 8,
+  "transacciones_promedio": 9.88672,
+  "clientes": 8060
+ },
+ {
+  "region": "Oriente",
+  "region_piloto": false,
+  "mes": 9,
+  "transacciones_promedio": 9.92184,
+  "clientes": 8060
+ },
+ {
+  "region": "Oriente",
+  "region_piloto": false,
+  "mes": 10,
+  "transacciones_promedio": 10.08933,
+  "clientes": 8060
+ },
+ {
+  "region": "Oriente",
+  "region_piloto": false,
+  "mes": 11,
+  "transacciones_promedio": 10.28995,
+  "clientes": 8060
+ },
+ {
+  "region": "Oriente",
+  "region_piloto": false,
+  "mes": 12,
+  "transacciones_promedio": 11.92457,
+  "clientes": 8060
+ },
+ {
+  "region": "Sur",
+  "region_piloto": true,
+  "mes": 1,
+  "transacciones_promedio": 9.60293,
+  "clientes": 15103
+ },
+ {
+  "region": "Sur",
+  "region_piloto": true,
+  "mes": 2,
+  "transacciones_promedio": 9.74131,
+  "clientes": 15103
+ },
+ {
+  "region": "Sur",
+  "region_piloto": true,
+  "mes": 3,
+  "transacciones_promedio": 9.90896,
+  "clientes": 15103
+ },
+ {
+  "region": "Sur",
+  "region_piloto": true,
+  "mes": 4,
+  "transacciones_promedio": 10.10488,
+  "clientes": 15103
+ },
+ {
+  "region": "Sur",
+  "region_piloto": true,
+  "mes": 5,
+  "transacciones_promedio": 10.22512,
+  "clientes": 15103
+ },
+ {
+  "region": "Sur",
+  "region_piloto": true,
+  "mes": 6,
+  "transacciones_promedio": 10.35337,
+  "clientes": 15103
+ },
+ {
+  "region": "Sur",
+  "region_piloto": true,
+  "mes": 7,
+  "transacciones_promedio": 10.47262,
+  "clientes": 15103
+ },
+ {
+  "region": "Sur",
+  "region_piloto": true,
+  "mes": 8,
+  "transacciones_promedio": 10.65821,
+  "clientes": 15103
+ },
+ {
+  "region": "Sur",
+  "region_piloto": true,
+  "mes": 9,
+  "transacciones_promedio": 11.46587,
+  "clientes": 15103
+ },
+ {
+  "region": "Sur",
+  "region_piloto": true,
+  "mes": 10,
+  "transacciones_promedio": 11.60716,
+  "clientes": 15103
+ },
+ {
+  "region": "Sur",
+  "region_piloto": true,
+  "mes": 11,
+  "transacciones_promedio": 11.75515,
+  "clientes": 15103
+ },
+ {
+  "region": "Sur",
+  "region_piloto": true,
+  "mes": 12,
+  "transacciones_promedio": 13.36609,
+  "clientes": 15103
+ }
+]

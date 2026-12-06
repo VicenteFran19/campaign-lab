@@ -1,0 +1,150 @@
+{
+ "did": {
+  "dos_por_dos": {
+   "piloto_antes": 10.03237,
+   "piloto_despues": 11.95384,
+   "resto_antes": 10.85195,
+   "resto_despues": 12.12286,
+   "cambio_piloto": 1.92147,
+   "cambio_resto": 1.27091,
+   "did": 0.65056,
+   "comparacion_ingenua_post": -0.16902
+  },
+  "regresion": {
+   "did": 0.65056,
+   "se": 0.01356,
+   "ic_inf": 0.62398,
+   "ic_sup": 0.67714,
+   "p_valor": 0.0
+  },
+  "event_study": [
+   {
+    "mes": 1,
+    "efecto": -0.0202,
+    "ic_inf": -0.07109,
+    "ic_sup": 0.03069
+   },
+   {
+    "mes": 2,
+    "efecto": -0.06318,
+    "ic_inf": -0.11522,
+    "ic_sup": -0.01114
+   },
+   {
+    "mes": 3,
+    "efecto": -0.00354,
+    "ic_inf": -0.05171,
+    "ic_sup": 0.04464
+   },
+   {
+    "mes": 4,
+    "efecto": -0.01449,
+    "ic_inf": -0.06958,
+    "ic_sup": 0.04059
+   },
+   {
+    "mes": 5,
+    "efecto": 0.00129,
+    "ic_inf": -0.04842,
+    "ic_sup": 0.051
+   },
+   {
+    "mes": 6,
+    "efecto": 0.00529,
+    "ic_inf": -0.05107,
+    "ic_sup": 0.06165
+   },
+   {
+    "mes": 7,
+    "efecto": -0.03137,
+    "ic_inf": -0.09166,
+    "ic_sup": 0.02892
+   },
+   {
+    "mes": 8,
+    "efecto": 0.0,
+    "ic_inf": 0.0,
+    "ic_sup": 0.0
+   },
+   {
+    "mes": 9,
+    "efecto": 0.6487,
+    "ic_inf": 0.58199,
+    "ic_sup": 0.71541
+   },
+   {
+    "mes": 10,
+    "efecto": 0.63285,
+    "ic_inf": 0.57407,
+    "ic_sup": 0.69162
+   },
+   {
+    "mes": 11,
+    "efecto": 0.64132,
+    "ic_inf": 0.59002,
+    "ic_sup": 0.69261
+   },
+   {
+    "mes": 12,
+    "efecto": 0.61627,
+    "ic_inf": 0.55172,
+    "ic_sup": 0.68082
+   }
+  ],
+  "verdad": 0.63914
+ },
+ "propensity": {
+  "diferencia_ingenua": 0.14724,
+  "ipw": {
+   "att": 0.02766,
+   "ic_inf": 0.01397,
+   "ic_sup": 0.04134
+  },
+  "matching": {
+   "att": 0.03373,
+   "tratados_emparejados": 0.9955
+  },
+  "soporte_comun": {
+   "propension_min_tratados": 0.01444,
+   "propension_max_controles": 0.98793
+  },
+  "balance_antes": {
+   "log_ingreso": 1.228,
+   "score_riesgo": 0.941,
+   "edad": 0.003,
+   "antiguedad_meses": 0.018,
+   "n_productos": 0.328,
+   "usa_app": 0.066,
+   "seg_emprendedor": 0.009,
+   "seg_preferente": 1.051
+  },
+  "balance_despues_ipw": {
+   "log_ingreso": 0.004,
+   "score_riesgo": 0.011,
+   "edad": 0.001,
+   "antiguedad_meses": 0.011,
+   "n_productos": 0.01,
+   "usa_app": 0.001,
+   "seg_emprendedor": 0.001,
+   "seg_preferente": 0.005
+  },
+  "verdad": 0.01941
+ },
+ "iv": {
+  "comparacion_ingenua_por_aceptacion": 0.03999,
+  "wald": {
+   "itt": 0.00921,
+   "primera_etapa": 0.38862,
+   "late": 0.0237
+  },
+  "tsls": {
+   "late": 0.02123,
+   "se": 0.00608,
+   "ic_inf": 0.00931,
+   "ic_sup": 0.03316,
+   "f_primera_etapa": 24225.60993
+  },
+  "aceptacion_sin_sms": 0.07999,
+  "verdad": 0.02584
+ }
+}

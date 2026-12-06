@@ -1,0 +1,178 @@
+[
+ {
+  "fecha_corte": "2026-11-27",
+  "banco": "Bancom",
+  "tasa_anual_pct": 33.59,
+  "promedio_sistema": 74.82,
+  "diferencia_vs_promedio": -41.23,
+  "ranking_mas_barata": 1
+ },
+ {
+  "fecha_corte": "2026-11-27",
+  "banco": "GNB",
+  "tasa_anual_pct": 34.08,
+  "promedio_sistema": 74.82,
+  "diferencia_vs_promedio": -40.74,
+  "ranking_mas_barata": 2
+ },
+ {
+  "fecha_corte": "2026-11-27",
+  "banco": "Pichincha",
+  "tasa_anual_pct": 48.33,
+  "promedio_sistema": 74.82,
+  "diferencia_vs_promedio": -26.49,
+  "ranking_mas_barata": 3
+ },
+ {
+  "fecha_corte": "2026-11-27",
+  "banco": "BIF",
+  "tasa_anual_pct": 61.47,
+  "promedio_sistema": 74.82,
+  "diferencia_vs_promedio": -13.35,
+  "ranking_mas_barata": 4
+ },
+ {
+  "fecha_corte": "2026-11-27",
+  "banco": "Scotiabank",
+  "tasa_anual_pct": 66.02,
+  "promedio_sistema": 74.82,
+  "diferencia_vs_promedio": -8.8,
+  "ranking_mas_barata": 5
+ },
+ {
+  "fecha_corte": "2026-11-27",
+  "banco": "Interbank",
+  "tasa_anual_pct": 68.09,
+  "promedio_sistema": 74.82,
+  "diferencia_vs_promedio": -6.73,
+  "ranking_mas_barata": 6
+ },
+ {
+  "fecha_corte": "2026-11-27",
+  "banco": "Crédito",
+  "tasa_anual_pct": 71.9,
+  "promedio_sistema": 74.82,
+  "diferencia_vs_promedio": -2.92,
+  "ranking_mas_barata": 7
+ },
+ {
+  "fecha_corte": "2026-11-27",
+  "banco": "BBVA",
+  "tasa_anual_pct": 78.74,
+  "promedio_sistema": 74.82,
+  "diferencia_vs_promedio": 3.92,
+  "ranking_mas_barata": 8
+ },
+ {
+  "fecha_corte": "2026-11-27",
+  "banco": "Falabella",
+  "tasa_anual_pct": 88.26,
+  "promedio_sistema": 74.82,
+  "diferencia_vs_promedio": 13.44,
+  "ranking_mas_barata": 9
+ },
+ {
+  "fecha_corte": "2026-11-27",
+  "banco": "Santander Cons. Bank",
+  "tasa_anual_pct": 101.0,
+  "promedio_sistema": 74.82,
+  "diferencia_vs_promedio": 26.18,
+  "ranking_mas_barata": 10
+ },
+ {
+  "fecha_corte": "2026-11-27",
+  "banco": "Ripley",
+  "tasa_anual_pct": 102.15,
+  "promedio_sistema": 74.82,
+  "diferencia_vs_promedio": 27.33,
+  "ranking_mas_barata": 11
+ },
+ {
+  "fecha_corte": "2026-12-04",
+  "banco": "GNB",
+  "tasa_anual_pct": 33.16,
+  "promedio_sistema": 74.99,
+  "diferencia_vs_promedio": -41.83,
+  "ranking_mas_barata": 1
+ },
+ {
+  "fecha_corte": "2026-12-04",
+  "banco": "Bancom",
+  "tasa_anual_pct": 33.35,
+  "promedio_sistema": 74.99,
+  "diferencia_vs_promedio": -41.64,
+  "ranking_mas_barata": 2
+ },
+ {
+  "fecha_corte": "2026-12-04",
+  "banco": "Pichincha",
+  "tasa_anual_pct": 48.37,
+  "promedio_sistema": 74.99,
+  "diferencia_vs_promedio": -26.62,
+  "ranking_mas_barata": 3
+ },
+ {
+  "fecha_corte": "2026-12-04",
+  "banco": "BIF",
+  "tasa_anual_pct": 61.65,
+  "promedio_sistema": 74.99,
+  "diferencia_vs_promedio": -13.34,
+  "ranking_mas_barata": 4
+ },
+ {
+  "fecha_corte": "2026-12-04",
+  "banco": "Scotiabank",
+  "tasa_anual_pct": 65.84,
+  "promedio_sistema": 74.99,
+  "diferencia_vs_promedio": -9.15,
+  "ranking_mas_barata": 5
+ },
+ {
+  "fecha_corte": "2026-12-04",
+  "banco": "Interbank",
+  "tasa_anual_pct": 68.66,
+  "promedio_sistema": 74.99,
+  "diferencia_vs_promedio": -6.33,
+  "ranking_mas_barata": 6
+ },
+ {
+  "fecha_corte": "2026-12-04",
+  "banco": "Crédito",
+  "tasa_anual_pct": 71.88,
+  "promedio_sistema": 74.99,
+  "diferencia_vs_promedio": -3.11,
+  "ranking_mas_barata": 7
+ },
+ {
+  "fecha_corte": "2026-12-04",
+  "banco": "BBVA",
+  "tasa_anual_pct": 78.73,
+  "promedio_sistema": 74.99,
+  "diferencia_vs_promedio": 3.74,
+  "ranking_mas_barata": 8
+ },
+ {
+  "fecha_corte": "2026-12-04",
+  "banco": "Falabella",
+  "tasa_anual_pct": 88.37,
+  "promedio_sistema": 74.99,
+  "diferencia_vs_promedio": 13.38,
+  "ranking_mas_barata": 9
+ },
+ {
+  "fecha_corte": "2026-12-04",
+  "banco": "Santander Cons. Bank",
+  "tasa_anual_pct": 100.98,
+  "promedio_sistema": 74.99,
+  "diferencia_vs_promedio": 25.99,
+  "ranking_mas_barata": 10
+ },
+ {
+  "fecha_corte": "2026-12-04",
+  "banco": "Ripley",
+  "tasa_anual_pct": 101.95,
+  "promedio_sistema": 74.99,
+  "diferencia_vs_promedio": 26.96,
+  "ranking_mas_barata": 11
+ }
+]

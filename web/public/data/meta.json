@@ -1,0 +1,38 @@
+{
+ "generado_en": "2026-12-06T23:52:37+00:00",
+ "verdad": {
+  "activacion_ATE_poblacion": 0.02237,
+  "A_experimento": {
+   "estimando": "ATE",
+   "activacion": 0.02237
+  },
+  "B_piloto_agencias": {
+   "estimando": "ATT",
+   "transacciones_mes": 0.63914,
+   "meses_post": 4
+  },
+  "C_ejecutivos": {
+   "estimando": "ATT",
+   "activacion": 0.01941
+  },
+  "D_recordatorio_sms": {
+   "estimando": "LATE",
+   "activacion": 0.02584,
+   "proporcion_compliers": 0.38492
+  },
+  "tipos_uplift": {
+   "moderado": 0.52,
+   "persuadible": 0.1709,
+   "perro_dormido": 0.1707,
+   "seguro": 0.1136,
+   "causa_perdida": 0.0248
+  },
+  "tau_por_tipo": {
+   "causa_perdida": 0.0,
+   "moderado": 0.02,
+   "perro_dormido": -0.01,
+   "persuadible": 0.0799,
+   "seguro": 0.0
+  }
+ }
+}

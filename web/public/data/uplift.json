@@ -1,0 +1,394 @@
+{
+ "curvas_qini": {
+  "respuesta": [
+   {
+    "fraccion": 0.0,
+    "incremental": 0.0
+   },
+   {
+    "fraccion": 0.05,
+    "incremental": 120.8
+   },
+   {
+    "fraccion": 0.1,
+    "incremental": 114.29932
+   },
+   {
+    "fraccion": 0.15,
+    "incremental": 51.80866
+   },
+   {
+    "fraccion": 0.2,
+    "incremental": 92.825
+   },
+   {
+    "fraccion": 0.25,
+    "incremental": 112.59426
+   },
+   {
+    "fraccion": 0.3,
+    "incremental": 223.52832
+   },
+   {
+    "fraccion": 0.35,
+    "incremental": 325.60588
+   },
+   {
+    "fraccion": 0.4,
+    "incremental": 372.58539
+   },
+   {
+    "fraccion": 0.45,
+    "incremental": 393.88292
+   },
+   {
+    "fraccion": 0.5,
+    "incremental": 447.49029
+   },
+   {
+    "fraccion": 0.55,
+    "incremental": 484.27529
+   },
+   {
+    "fraccion": 0.6,
+    "incremental": 489.05932
+   },
+   {
+    "fraccion": 0.65,
+    "incremental": 466.59005
+   },
+   {
+    "fraccion": 0.7,
+    "incremental": 533.40184
+   },
+   {
+    "fraccion": 0.75,
+    "incremental": 592.19061
+   },
+   {
+    "fraccion": 0.8,
+    "incremental": 559.87833
+   },
+   {
+    "fraccion": 0.85,
+    "incremental": 578.33333
+   },
+   {
+    "fraccion": 0.9,
+    "incremental": 631.95595
+   },
+   {
+    "fraccion": 0.95,
+    "incremental": 667.30288
+   },
+   {
+    "fraccion": 1.0,
+    "incremental": 671.81751
+   }
+  ],
+  "s_learner": [
+   {
+    "fraccion": 0.0,
+    "incremental": 0.0
+   },
+   {
+    "fraccion": 0.05,
+    "incremental": 119.62651
+   },
+   {
+    "fraccion": 0.1,
+    "incremental": 217.14851
+   },
+   {
+    "fraccion": 0.15,
+    "incremental": 229.46241
+   },
+   {
+    "fraccion": 0.2,
+    "incremental": 322.95008
+   },
+   {
+    "fraccion": 0.25,
+    "incremental": 332.80615
+   },
+   {
+    "fraccion": 0.3,
+    "incremental": 340.37
+   },
+   {
+    "fraccion": 0.35,
+    "incremental": 372.97495
+   },
+   {
+    "fraccion": 0.4,
+    "incremental": 461.18644
+   },
+   {
+    "fraccion": 0.45,
+    "incremental": 475.66667
+   },
+   {
+    "fraccion": 0.5,
+    "incremental": 467.41746
+   },
+   {
+    "fraccion": 0.55,
+    "incremental": 521.83282
+   },
+   {
+    "fraccion": 0.6,
+    "incremental": 580.72433
+   },
+   {
+    "fraccion": 0.65,
+    "incremental": 583.37532
+   },
+   {
+    "fraccion": 0.7,
+    "incremental": 586.19961
+   },
+   {
+    "fraccion": 0.75,
+    "incremental": 705.56332
+   },
+   {
+    "fraccion": 0.8,
+    "incremental": 737.8
+   },
+   {
+    "fraccion": 0.85,
+    "incremental": 698.59881
+   },
+   {
+    "fraccion": 0.9,
+    "incremental": 683.84685
+   },
+   {
+    "fraccion": 0.95,
+    "incremental": 669.88006
+   },
+   {
+    "fraccion": 1.0,
+    "incremental": 671.81751
+   }
+  ],
+  "t_learner": [
+   {
+    "fraccion": 0.0,
+    "incremental": 0.0
+   },
+   {
+    "fraccion": 0.05,
+    "incremental": 183.40136
+   },
+   {
+    "fraccion": 0.1,
+    "incremental": 126.15512
+   },
+   {
+    "fraccion": 0.15,
+    "incremental": 166.87805
+   },
+   {
+    "fraccion": 0.2,
+    "incremental": 179.06425
+   },
+   {
+    "fraccion": 0.25,
+    "incremental": 223.83288
+   },
+   {
+    "fraccion": 0.3,
+    "incremental": 342.16327
+   },
+   {
+    "fraccion": 0.35,
+    "incremental": 381.43811
+   },
+   {
+    "fraccion": 0.4,
+    "incremental": 479.84537
+   },
+   {
+    "fraccion": 0.45,
+    "incremental": 413.74046
+   },
+   {
+    "fraccion": 0.5,
+    "incremental": 465.56454
+   },
+   {
+    "fraccion": 0.55,
+    "incremental": 465.8812
+   },
+   {
+    "fraccion": 0.6,
+    "incremental": 412.98654
+   },
+   {
+    "fraccion": 0.65,
+    "incremental": 459.31952
+   },
+   {
+    "fraccion": 0.7,
+    "incremental": 515.66316
+   },
+   {
+    "fraccion": 0.75,
+    "incremental": 615.42012
+   },
+   {
+    "fraccion": 0.8,
+    "incremental": 570.67732
+   },
+   {
+    "fraccion": 0.85,
+    "incremental": 578.23362
+   },
+   {
+    "fraccion": 0.9,
+    "incremental": 682.528
+   },
+   {
+    "fraccion": 0.95,
+    "incremental": 722.38352
+   },
+   {
+    "fraccion": 1.0,
+    "incremental": 671.81751
+   }
+  ],
+  "x_learner": [
+   {
+    "fraccion": 0.0,
+    "incremental": 0.0
+   },
+   {
+    "fraccion": 0.05,
+    "incremental": 47.24224
+   },
+   {
+    "fraccion": 0.1,
+    "incremental": 20.47368
+   },
+   {
+    "fraccion": 0.15,
+    "incremental": 108.97758
+   },
+   {
+    "fraccion": 0.2,
+    "incremental": 202.09756
+   },
+   {
+    "fraccion": 0.25,
+    "incremental": 236.43085
+   },
+   {
+    "fraccion": 0.3,
+    "incremental": 247.18934
+   },
+   {
+    "fraccion": 0.35,
+    "incremental": 246.85178
+   },
+   {
+    "fraccion": 0.4,
+    "incremental": 274.6106
+   },
+   {
+    "fraccion": 0.45,
+    "incremental": 300.60239
+   },
+   {
+    "fraccion": 0.5,
+    "incremental": 353.03761
+   },
+   {
+    "fraccion": 0.55,
+    "incremental": 352.78739
+   },
+   {
+    "fraccion": 0.6,
+    "incremental": 520.46896
+   },
+   {
+    "fraccion": 0.65,
+    "incremental": 525.16056
+   },
+   {
+    "fraccion": 0.7,
+    "incremental": 594.39114
+   },
+   {
+    "fraccion": 0.75,
+    "incremental": 632.77678
+   },
+   {
+    "fraccion": 0.8,
+    "incremental": 628.84848
+   },
+   {
+    "fraccion": 0.85,
+    "incremental": 673.22866
+   },
+   {
+    "fraccion": 0.9,
+    "incremental": 672.93959
+   },
+   {
+    "fraccion": 0.95,
+    "incremental": 698.70423
+   },
+   {
+    "fraccion": 1.0,
+    "incremental": 671.81751
+   }
+  ]
+ },
+ "validacion": {
+  "aleatorio": {
+   "pct_del_oraculo": 0.39371
+  },
+  "respuesta": {
+   "correlacion_con_efecto_real": 0.14217,
+   "pct_del_oraculo": 0.64275,
+   "mezcla_top": {
+    "persuadible": 0.45,
+    "seguro": 0.37,
+    "moderado": 0.1,
+    "perro_dormido": 0.09
+   }
+  },
+  "s_learner": {
+   "correlacion_con_efecto_real": 0.80812,
+   "pct_del_oraculo": 0.91498,
+   "mezcla_top": {
+    "persuadible": 0.55,
+    "moderado": 0.41,
+    "seguro": 0.03,
+    "perro_dormido": 0.01
+   }
+  },
+  "t_learner": {
+   "correlacion_con_efecto_real": 0.41633,
+   "pct_del_oraculo": 0.67929,
+   "mezcla_top": {
+    "moderado": 0.49,
+    "persuadible": 0.37,
+    "seguro": 0.08,
+    "perro_dormido": 0.05
+   }
+  },
+  "x_learner": {
+   "correlacion_con_efecto_real": 0.33099,
+   "pct_del_oraculo": 0.60804,
+   "mezcla_top": {
+    "moderado": 0.54,
+    "persuadible": 0.31,
+    "perro_dormido": 0.07,
+    "seguro": 0.05,
+    "causa_perdida": 0.02
+   }
+  }
+ }
+}
