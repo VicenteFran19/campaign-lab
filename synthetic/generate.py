@@ -220,3 +220,132 @@ def generar_panel(cfg: dict, cl: pd.DataFrame, po: pd.DataFrame,
             "cliente_id": cl.cliente_id, "mes": m, "n_transacciones": n_trx, "monto_transacciones": monto,
         }))
     return pd.concat(filas, ignore_index=True)
+
+
+
+# ---------------------------------------------------------------------------
+# Escenarios
+# ---------------------------------------------------------------------------
+
+def asignar(cfg: dict, cl: pd.DataFrame, rng: np.random.Generator) -> dict[str, dict]:
+    esc = cfg["escenarios"]
+    n = len(cl)
+
+    # A: aleatorio con 10% de control
+    a = rng.random(n) >= esc["A_experimento"]["proporcion_control"]
+
+    # B: regiones piloto
+    b = cl.region.isin(esc["B_piloto_agencias"]["regiones_piloto"]).to_numpy()
+
+    # C: selección por ejecutivos (confusión por ingreso, score y segmento)
+    c_cfg = esc["C_ejecutivos"]
+    logit_c = (c_cfg["intercepto"]
+               + c_cfg["coef_log_ingreso_z"] * zscore(np.log(cl.ingreso_mensual.to_numpy()))
+               + c_cfg["coef_score_z"] * zscore(cl.score_riesgo.to_numpy().astype(float))
+               + c_cfg["coef_preferente"] * (cl.segmento == "preferente").to_numpy())
+    propension_c = sigmoid(logit_c)
+    c = rng.random(n) < propension_c
+
+    # D: SMS aleatorio (instrumento) y aceptación de la oferta (tratamiento)
+    d_cfg = esc["D_recordatorio_sms"]
+    z = rng.random(n) < d_cfg["proporcion_sms"]
+    p_complier = np.clip(d_cfg["complier_base"] + d_cfg["complier_app"] * cl.usa_app.to_numpy()
+                         - 0.004 * (cl.edad.to_numpy() - 38), 0.02, 0.9)
+    u = rng.random(n)
+    always = u < d_cfg["always_taker"]
+    complier = (~always) & (u < d_cfg["always_taker"] + p_complier)
+    tipo_cumplimiento = np.where(always, "always_taker", np.where(complier, "complier", "never_taker"))
+    d = always | (complier & z)
+
+    return {
+        "A_experimento": {"tratado": a},
+        "B_piloto_agencias": {"tratado": b},
+        "C_ejecutivos": {"tratado": c, "propension_real": propension_c},
+        "D_recordatorio_sms": {"tratado": d, "instrumento": z, "tipo_cumplimiento": tipo_cumplimiento},
+    }
+
+
+def calcular_verdad(cfg: dict, po: pd.DataFrame, asign: dict) -> dict:
+    tau = po.tau_activacion.to_numpy()
+    meses_post = cfg["panel"]["meses"] - cfg["panel"]["mes_inicio_campana"] + 1
+    t_b = asign["B_piloto_agencias"]["tratado"]
+    t_c = asign["C_ejecutivos"]["tratado"]
+    comp = asign["D_recordatorio_sms"]["tipo_cumplimiento"] == "complier"
+    return {
+        "activacion_ATE_poblacion": float(tau.mean()),
+        "A_experimento": {"estimando": "ATE", "activacion": float(tau.mean())},
+        "B_piloto_agencias": {
+            "estimando": "ATT",
+            "transacciones_mes": float(po.tau_trx_mes.to_numpy()[t_b].mean()),
+            "meses_post": meses_post,
+        },
+        "C_ejecutivos": {"estimando": "ATT", "activacion": float(tau[t_c].mean())},
+        "D_recordatorio_sms": {
+            "estimando": "LATE",
+            "activacion": float(tau[comp].mean()),
+            "proporcion_compliers": float(comp.mean()),
+        },
+        "tipos_uplift": po.tipo_uplift.value_counts(normalize=True).round(4).to_dict(),
+        "tau_por_tipo": po.groupby("tipo_uplift").tau_activacion.mean().round(4).to_dict(),
+    }
+
+
+
+# ---------------------------------------------------------------------------
+# Main
+# ---------------------------------------------------------------------------
+
+def generar(config_path: str | Path, out_dir: str | Path) -> dict:
+    cfg = yaml.safe_load(Path(config_path).read_text(encoding="utf-8"))
+    rng = np.random.default_rng(cfg["seed"])
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+
+    agencias = generar_agencias(cfg, rng)
+    clientes = generar_clientes(cfg, agencias, rng)
+    po = resultados_potenciales(cfg, clientes, rng)
+    asign = asignar(cfg, clientes, rng)
+    panel = generar_panel(cfg, clientes, po, asign["B_piloto_agencias"]["tratado"], rng)
+
+    asignaciones, resultados = [], []
+    for nombre, a in asign.items():
+        df_a = pd.DataFrame({"cliente_id": clientes.cliente_id, "escenario": nombre,
+                             "tratado": a["tratado"]})
+        sms = a.get("instrumento")
+        df_a["sms_enviado"] = pd.array(sms if sms is not None else [pd.NA] * len(df_a), dtype="boolean")
+        asignaciones.append(df_a)
+        if nombre != "B_piloto_agencias":  # B se mide en el panel mensual
+            df_r = observar(po, a["tratado"])
+            df_r.insert(1, "escenario", nombre)
+            resultados.append(df_r)
+
+    efectos_reales = po[["cliente_id", "tipo_uplift", "p_activacion_0", "p_activacion_1",
+                         "tau_activacion", "tau_trx_mes"]].copy()
+    efectos_reales["tipo_cumplimiento_D"] = asign["D_recordatorio_sms"]["tipo_cumplimiento"]
+    efectos_reales["propension_real_C"] = asign["C_ejecutivos"]["propension_real"]
+
+    agencias.to_parquet(out / "agencias.parquet", index=False)
+    clientes.to_parquet(out / "clientes.parquet", index=False)
+    panel.to_parquet(out / "transacciones_mensuales.parquet", index=False)
+    pd.concat(asignaciones, ignore_index=True).to_parquet(out / "asignaciones.parquet", index=False)
+    pd.concat(resultados, ignore_index=True).to_parquet(out / "resultados.parquet", index=False)
+
+    verdad_dir = out / "_verdad"
+    verdad_dir.mkdir(exist_ok=True)
+    efectos_reales.to_parquet(verdad_dir / "efectos_reales.parquet", index=False)
+    verdad = calcular_verdad(cfg, po, asign)
+    (verdad_dir / "verdad.json").write_text(json.dumps(verdad, indent=2, ensure_ascii=False), encoding="utf-8")
+    return verdad
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--config", default="config.yaml")
+    parser.add_argument("--out", default="data/raw/synthetic")
+    args = parser.parse_args()
+    verdad = generar(args.config, args.out)
+    print(json.dumps(verdad, indent=2, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()
