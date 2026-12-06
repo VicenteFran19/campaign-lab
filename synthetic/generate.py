@@ -96,3 +96,82 @@ def generar_clientes(cfg: dict, agencias: pd.DataFrame, rng: np.random.Generator
         "agencia_id": agencia_id,
         "region": region,
     })
+
+
+
+# ---------------------------------------------------------------------------
+# Resultados potenciales (la "verdad")
+# ---------------------------------------------------------------------------
+
+def tipo_uplift(cl: pd.DataFrame) -> np.ndarray:
+    """Clasifica a cada cliente en su tipo de respuesta a la campaña."""
+    tipo = np.full(len(cl), "moderado", dtype=object)
+    perdida = (~cl.usa_app) & (cl.edad > 55)
+    seguro = cl.segmento == "preferente"
+    persuadible = (cl.edad < 35) & cl.usa_app & (cl.n_productos <= 2)
+    dormido = (cl.score_riesgo < 525) | (cl.n_productos >= 5)
+    # el orden define la prioridad: lo último pisa a lo anterior
+    tipo[perdida] = "causa_perdida"
+    tipo[seguro] = "seguro"
+    tipo[persuadible] = "persuadible"
+    tipo[dormido] = "perro_dormido"
+    return tipo
+
+
+def resultados_potenciales(cfg: dict, cl: pd.DataFrame, rng: np.random.Generator) -> pd.DataFrame:
+    ef = cfg["efectos"]
+    n = len(cl)
+    tipo = tipo_uplift(cl)
+
+    # probabilidad base de activar la tarjeta en 90 días sin campaña
+    logit0 = (
+        -2.3
+        + 0.45 * np.log(cl.ingreso_mensual / 2500)
+        + 0.6 * cl.usa_app
+        - 0.02 * (cl.edad - 35)
+        + 1.0 * (cl.segmento == "preferente")
+        - 1.2 * (tipo == "causa_perdida")
+    )
+    p0 = sigmoid(logit0.to_numpy())
+    tau = np.array([ef["activacion"][t] for t in tipo]) + rng.normal(0, 0.005, n)
+    tau[tipo == "seguro"] = 0.0
+    tau[tipo == "causa_perdida"] = 0.0
+    p1 = np.clip(p0 + tau, 0.001, 0.999)
+    tau = p1 - p0
+
+    # resultados acoplados (misma uniforme): monotonía y efecto individual conocido
+    u = rng.random(n)
+    act0 = u < p0
+    act1 = u < p1
+
+    # facturación 90 días: solo si activa
+    gasto = np.round(3 * 0.3 * cl.ingreso_mensual.to_numpy() * rng.lognormal(0, 0.6, n), 2)
+
+    # guardrail opt-out
+    p_opt0 = np.full(n, 0.01)
+    p_opt1 = p_opt0 + ef["opt_out_base"] + ef["opt_out_perro_dormido"] * (tipo == "perro_dormido")
+    u_opt = rng.random(n)
+
+    # guardrail mora 30+ a 90 días, entre quienes activan
+    p_mora0 = sigmoid(-3.0 - 0.012 * (cl.score_riesgo.to_numpy() - 620))
+    p_mora1 = np.clip(p_mora0 + ef["mora_perro_dormido"] * (tipo == "perro_dormido"), 0, 1)
+    u_mora = rng.random(n)
+
+    # efecto en transacciones mensuales tras la campaña (escenario B)
+    tau_trx = np.array([ef["transacciones_mes"][t] for t in tipo])
+
+    return pd.DataFrame({
+        "cliente_id": cl.cliente_id,
+        "tipo_uplift": tipo,
+        "p_activacion_0": p0,
+        "p_activacion_1": p1,
+        "tau_activacion": tau,
+        "activa_0": act0,
+        "activa_1": act1,
+        "facturacion_si_activa": gasto,
+        "opt_out_0": u_opt < p_opt0,
+        "opt_out_1": u_opt < p_opt1,
+        "mora_0": act0 & (u_mora < p_mora0),
+        "mora_1": act1 & (u_mora < p_mora1),
+        "tau_trx_mes": tau_trx,
+    })
