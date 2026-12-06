@@ -39,7 +39,7 @@ Tipos de cliente escondidos en los datos: **persuadibles**, **seguros**, **causa
 - [x] Generador de datos sintéticos con efecto real conocido
 - [ ] Ingesta de tasas SBS con Playwright
 - [ ] Pipeline raw → clean → features con calidad de datos
-- [ ] Diseño y análisis de A/B
+- [x] Diseño y análisis de A/B (poder, MDE, SRM, CUPED, guardrails, peeking)
 - [ ] Inferencia causal
 - [ ] Uplift
 - [ ] Web en Vercel + tests E2E
@@ -50,7 +50,12 @@ Tipos de cliente escondidos en los datos: **persuadibles**, **seguros**, **causa
 pip install -r requirements.txt
 python -m synthetic.generate --config config.yaml --out data/raw/synthetic
 pytest -v
+
+
+python -m analysis.experiments.ab_test     # análisis del experimento
+python -m analysis.experiments.peeking     # simulación de peeking
 ```
+
 
 ## Datos generados
 
