@@ -1,0 +1,62 @@
+# Campaign Lab — configuración del generador de datos sintéticos
+# Banco Andino (ficticio): campaña de tarjeta de crédito con cashback (app + SMS)
+
+seed: 42
+
+poblacion:
+  n_clientes: 100000
+  n_agencias: 60
+  regiones:            # región: proporción de clientes
+    Lima: 0.45
+    Norte: 0.20
+    Sur: 0.15
+    Centro: 0.12
+    Oriente: 0.08
+  segmentos:
+    masivo: 0.65
+    emprendedor: 0.20
+    preferente: 0.15
+  ingreso_mediano:     # soles/mes por segmento
+    masivo: 2200
+    emprendedor: 3500
+    preferente: 9000
+
+
+panel:
+  meses: 12            # meses 1..12 de transacciones
+  mes_inicio_campana: 9
+
+# Efecto real escondido (puntos de probabilidad sobre activación a 90 días)
+efectos:
+  activacion:
+    persuadible: 0.08
+    seguro: 0.00
+    causa_perdida: 0.00
+    perro_dormido: -0.01
+    moderado: 0.02
+  opt_out_base: 0.005          # todos los tratados
+  opt_out_perro_dormido: 0.04  # adicional
+  mora_perro_dormido: 0.02     # adicional, entre quienes activan
+  transacciones_mes:           # trx/mes adicionales tras la campaña (escenario B)
+    persuadible: 1.5
+    seguro: 0.3
+    causa_perdida: 0.0
+    perro_dormido: 0.2
+    moderado: 0.6
+
+
+escenarios:
+  A_experimento:
+    proporcion_control: 0.10
+  B_piloto_agencias:
+    regiones_piloto: [Norte, Sur]
+  C_ejecutivos:          # logit de selección (sesgo hacia ingreso y score altos)
+    intercepto: -1.2
+    coef_log_ingreso_z: 0.8
+    coef_score_z: 0.6
+    coef_preferente: 1.2
+  D_recordatorio_sms:
+    proporcion_sms: 0.50
+    always_taker: 0.08   # ven la oferta sin SMS
+    complier_base: 0.15  # aceptan solo si reciben SMS
+    complier_app: 0.30   # adicional si usan la app
