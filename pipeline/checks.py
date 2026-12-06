@@ -35,4 +35,12 @@ CHECKS = {
             "SELECT count(*) FROM (SELECT 1 FROM clean.tasas_sbs "
             "GROUP BY fecha_corte, moneda, categoria, producto, banco HAVING count(*) > 1)",
     },
+        "gold": {
+        "resumen_escenarios: 3 escenarios con resultados":
+            "SELECT abs(count(*) - 3) FROM gold.resumen_escenarios",
+        "mercado_tarjetas: cada fecha tiene promedio del sistema":
+            "SELECT count(*) FROM gold.mercado_tarjetas WHERE promedio_sistema IS NULL",
+        "transacciones_region_mes: 5 regiones x 12 meses":
+            "SELECT abs(count(*) - 60) FROM gold.transacciones_region_mes",
+    },
 }
