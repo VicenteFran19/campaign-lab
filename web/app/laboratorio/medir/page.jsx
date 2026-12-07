@@ -1,21 +1,19 @@
-import { GraficoEventStudy, GraficoRegiones } from "@/components/Graficos";
-import causal from "@/public/data/causal.json";
+import PasoLab from "@/components/PasoLab";
 import experimento from "@/public/data/experimento.json";
-import regiones from "@/public/data/transacciones_region_mes.json";
+import meta from "@/public/data/meta.json";
 import { num, pct, pp } from "@/lib/formato";
 
-export const metadata = { title: "Medir el impacto · Campaign Lab" };
+export const metadata = { title: "Paso 2: Mide · Campaign Lab" };
 
-function FilaMetodo({ escenario, metodo, ingenuo, estimado, ic, verdad, f = pp }) {
-  const contiene = ic && ic[0] <= verdad && verdad <= ic[1];
+function FilaMetrica({ nombre, r, rol }) {
+  const sig = r.p_valor < 0.05;
   return (
     <tr>
-      <td>{escenario}</td>
-      <td>{metodo}</td>
-      <td className="num malo">{f(ingenuo)}</td>
-      <td className="num ok">{f(estimado)}</td>
-      <td className="num">{ic ? `[${f(ic[0])}, ${f(ic[1])}]` : "—"}</td>
-      <td className="num"><strong>{f(verdad)}</strong> {contiene ? "✓" : ""}</td>
+      <td>{nombre}</td><td>{rol}</td>
+      <td className="num">{pct(r.control)}</td><td className="num">{pct(r.tratamiento)}</td>
+      <td className={`num ${sig ? (rol === "Guardrail" ? "malo" : "ok") : ""}`}>{pp(r.diferencia, 2)}</td>
+      <td className="num">[{pp(r.ic_inf, 2)}, {pp(r.ic_sup, 2)}]</td>
+      <td className="num">{r.p_valor < 0.001 ? "< 0.001" : num(r.p_valor, 3)}</td>
     </tr>
   );
 }
@@ -23,84 +21,36 @@ function FilaMetodo({ escenario, metodo, ingenuo, estimado, ic, verdad, f = pp }
 export default function Medir() {
   const a = experimento.activacion;
   const g = experimento.guardrails;
-  const { did, propensity, iv } = causal;
-  const trx = (x) => `${x >= 0 ? "+" : ""}${num(x)}`;
+  const f = experimento.facturacion_cuped;
+  const veces = g.opt_out.tratamiento / g.opt_out.control;
   return (
-    <>
-      <h1>Medir el impacto</h1>
-      <p className="bajada">¿La campaña funcionó? Primero con el experimento; después, cuando no lo hubo.</p>
+    <PasoLab paso="medir" titulo="Mide con el experimento"
+      porque="La campaña ya corrió: 90% de los clientes la recibió y 10%, elegido al azar, no. Como el reparto fue al azar, los dos grupos son comparables. Toca leer los resultados en el orden correcto."
+      aprendiste={<>La campaña funciona: <strong>{pp(a.diferencia)}</strong> de activación (real: {pp(meta.verdad.A_experimento.activacion)}). Pero las bajas de comunicaciones se multiplican por <strong>{num(veces, 1)}</strong>. ¿Y si no hubiéramos tenido experimento? Eso es lo siguiente.</>}>
+      <h2>1. ¿El reparto salió como se diseñó?</h2>
+      <p>Si el control no es cercano al 10%, algo se rompió en la asignación y no se confía en nada más (Sample Ratio Mismatch).</p>
+      <div className="tarjeta">
+        <span className={`cifra ${experimento.srm.ok ? "ok" : "malo"}`}>{experimento.srm.ok ? "Correcto" : "Roto"}</span>
+        <span className="etiqueta"> · {pct(experimento.srm.prop_control_observada, 2)} en control · p = {num(experimento.srm.p_valor, 3)}</span>
+      </div>
 
-      <h2>El experimento (escenario A)</h2>
+      <h2>2. Métrica principal y guardrails</h2>
+      <p>La principal es la que quieres mejorar. Los guardrails son las que <strong>no deben empeorar</strong>.</p>
+      <table>
+        <thead><tr><th>Métrica</th><th>Rol</th><th className="num">Control</th><th className="num">Campaña</th><th className="num">Diferencia</th><th className="num">IC 95%</th><th className="num">p</th></tr></thead>
+        <tbody>
+          <FilaMetrica nombre="Activación a 90 días" r={a} rol="Principal" />
+          <FilaMetrica nombre="Bajas de comunicaciones" r={g.opt_out} rol="Guardrail" />
+          <FilaMetrica nombre="Mora 30+ a 90 días" r={g.mora_30_90d} rol="Guardrail" />
+        </tbody>
+      </table>
+
+      <h2>3. Más precisión con CUPED</h2>
+      <p>Parte de la diferencia entre clientes ya existía antes de la campaña. CUPED la descuenta usando el gasto previo de cada cliente: mismo efecto, intervalo más angosto, sin necesitar más clientes.</p>
       <div className="grilla">
-        <div className="tarjeta">
-          <div className="etiqueta">1. Reparto de grupos (SRM)</div>
-          <div className={`cifra ${experimento.srm.ok ? "ok" : "malo"}`}>{experimento.srm.ok ? "Correcto" : "Roto"}</div>
-          <div className="etiqueta">{pct(experimento.srm.prop_control_observada, 2)} en control (diseñado: 10%)</div>
-        </div>
-        <div className="tarjeta">
-          <div className="etiqueta">2. Activación a 90 días</div>
-          <div className="cifra ok">{pp(a.diferencia)}</div>
-          <div className="etiqueta">{pct(a.control)} → {pct(a.tratamiento)} · IC 95% [{pp(a.ic_inf)}, {pp(a.ic_sup)}] · p {a.p_valor < 0.001 ? "< 0.001" : num(a.p_valor, 3)}</div>
-        </div>
-        <div className="tarjeta">
-          <div className="etiqueta">3. CUPED en facturación</div>
-          <div className="cifra">−{pct(experimento.facturacion_cuped.reduccion_varianza, 0)}</div>
-          <div className="etiqueta">de varianza usando el gasto previo de cada cliente</div>
-        </div>
-        <div className="tarjeta">
-          <div className="etiqueta">4. Guardrail: bajas de comunicaciones</div>
-          <div className="cifra malo">{pct(g.opt_out.control)} → {pct(g.opt_out.tratamiento)}</div>
-          <div className="etiqueta">mora sin cambio significativo ({pp(g.mora_30_90d.diferencia, 2)})</div>
-        </div>
+        <div className="tarjeta"><div className="etiqueta">Facturación: reducción de varianza</div><div className="cifra ok">{pct(f.reduccion_varianza, 0)}</div></div>
+        <div className="tarjeta"><div className="etiqueta">Activación: reducción de varianza</div><div className="cifra">{pct(experimento.activacion_cuped.reduccion_varianza, 0)}</div><div className="etiqueta">el gasto previo casi no predice si alguien activa una tarjeta nueva</div></div>
       </div>
-      <div className="nota">
-        La campaña sube la activación, pero <strong>multiplica por {num(g.opt_out.tratamiento / g.opt_out.control, 1)} las
-        bajas de comunicaciones</strong>.
-        Antes de escalarla hay que saber a quién molesta: eso lo responde el uplift.
-      </div>
-
-      <h2>Cuando no hubo experimento</h2>
-      <table>
-        <thead>
-          <tr><th>Escenario</th><th>Método</th><th className="num">Ingenuo</th><th className="num">Estimado</th><th className="num">IC 95%</th><th className="num">Real</th></tr>
-        </thead>
-        <tbody>
-          <FilaMetodo escenario="B. Piloto regional (trx/mes)" metodo="Difference-in-Differences" f={trx}
-            ingenuo={did.dos_por_dos.comparacion_ingenua_post} estimado={did.regresion.did}
-            ic={[did.regresion.ic_inf, did.regresion.ic_sup]} verdad={did.verdad} />
-          <FilaMetodo escenario="C. Elegidos por ejecutivos" metodo="Propensity score (IPW)"
-            ingenuo={propensity.diferencia_ingenua} estimado={propensity.ipw.att}
-            ic={[propensity.ipw.ic_inf, propensity.ipw.ic_sup]} verdad={propensity.verdad} />
-          <FilaMetodo escenario="D. Recordatorio por SMS" metodo="Variables instrumentales (2SLS)"
-            ingenuo={iv.comparacion_ingenua_por_aceptacion} estimado={iv.tsls.late}
-            ic={[iv.tsls.ic_inf, iv.tsls.ic_sup]} verdad={iv.verdad} />
-        </tbody>
-      </table>
-      <p className="etiqueta">✓ = el intervalo de confianza contiene el efecto real.</p>
-
-      <h2>Piloto regional: tendencias paralelas</h2>
-      <p>Norte y Sur transaccionan menos que el resto, pero se mueven igual hasta que llega la campaña.
-        Comparar solo después diría que la campaña fue negativa ({trx(did.dos_por_dos.comparacion_ingenua_post)}).</p>
-      <div className="tarjeta"><GraficoRegiones datos={regiones} /></div>
-
-      <h3 style={{ marginTop: "1.5rem" }}>Efecto mes a mes (event study)</h3>
-      <p className="etiqueta">Antes del mes 9 el efecto es cero; desde que arranca la campaña aparece y se mantiene.</p>
-      <div className="tarjeta"><GraficoEventStudy datos={did.event_study} /></div>
-
-      <h2>Selección por ejecutivos: balance de grupos</h2>
-      <table>
-        <thead><tr><th>Variable</th><th className="num">Diferencia antes</th><th className="num">Después de IPW</th></tr></thead>
-        <tbody>
-          {Object.keys(propensity.balance_antes).map((k) => (
-            <tr key={k}>
-              <td>{k}</td>
-              <td className={`num ${propensity.balance_antes[k] > 0.1 ? "malo" : ""}`}>{num(propensity.balance_antes[k], 3)}</td>
-              <td className={`num ${propensity.balance_despues_ipw[k] > 0.1 ? "malo" : "ok"}`}>{num(propensity.balance_despues_ipw[k], 3)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <p className="etiqueta">Diferencia estandarizada de medias. Por debajo de 0.1, los grupos se consideran comparables.</p>
-    </>
+    </PasoLab>
   );
 }

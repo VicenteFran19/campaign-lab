@@ -1,12 +1,13 @@
 {
- "modo": "plantilla",
- "verificado": null,
  "hechos": {
+  "ventana_dias": 90,
+  "control_disenado_pct": 10,
   "efecto_experimento_pts": 1.9,
   "activacion_control_pct": 18.4,
   "activacion_campana_pct": 20.3,
   "opt_out_control_pct": 1.1,
   "opt_out_campana_pct": 2.2,
+  "opt_out_veces": 2.0,
   "mora_cambio_significativo": false,
   "ingenuo_ejecutivos_pts": 14.7,
   "corregido_ejecutivos_pts": 2.8,
@@ -18,15 +19,199 @@
   "banco_mas_barato": "GNB",
   "tasa_mas_barata_pct": 33.16
  },
- "titular": "La campaña funciona (+1.9 pts), pero hay que elegir mejor a quién enviarla.",
+ "version_prompt": "v1",
+ "generado_en": "2026-12-07T04:38:50+00:00",
+ "modo": "llm",
+ "modelo": "gpt-6-luna",
+ "verificado": true,
+ "verificacion": {
+  "aprobado": true,
+  "cifras_totales": 18,
+  "cifras_verificadas": 18,
+  "cifras_sin_respaldo": [],
+  "palabras_prohibidas": [],
+  "estructura_ok": true,
+  "cifras": [
+   {
+    "parrafo": "parrafo_0",
+    "inicio": 18,
+    "fin": 20,
+    "texto": "90",
+    "valor": 90.0,
+    "hecho": "ventana_dias",
+    "ok": true
+   },
+   {
+    "parrafo": "parrafo_0",
+    "inicio": 55,
+    "fin": 57,
+    "texto": "10",
+    "valor": 10.0,
+    "hecho": "control_disenado_pct",
+    "ok": true
+   },
+   {
+    "parrafo": "parrafo_0",
+    "inicio": 95,
+    "fin": 98,
+    "texto": "1.9",
+    "valor": 1.9,
+    "hecho": "efecto_experimento_pts",
+    "ok": true
+   },
+   {
+    "parrafo": "parrafo_0",
+    "inicio": 125,
+    "fin": 129,
+    "texto": "18.4",
+    "valor": 18.4,
+    "hecho": "activacion_control_pct",
+    "ok": true
+   },
+   {
+    "parrafo": "parrafo_0",
+    "inicio": 147,
+    "fin": 151,
+    "texto": "20.3",
+    "valor": 20.3,
+    "hecho": "activacion_campana_pct",
+    "ok": true
+   },
+   {
+    "parrafo": "parrafo_1",
+    "inicio": 15,
+    "fin": 18,
+    "texto": "1.1",
+    "valor": 1.1,
+    "hecho": "opt_out_control_pct",
+    "ok": true
+   },
+   {
+    "parrafo": "parrafo_1",
+    "inicio": 36,
+    "fin": 39,
+    "texto": "2.2",
+    "valor": 2.2,
+    "hecho": "opt_out_campana_pct",
+    "ok": true
+   },
+   {
+    "parrafo": "parrafo_1",
+    "inicio": 70,
+    "fin": 73,
+    "texto": "2.0",
+    "valor": 2.0,
+    "hecho": "opt_out_veces",
+    "ok": true
+   },
+   {
+    "parrafo": "parrafo_1",
+    "inicio": 176,
+    "fin": 179,
+    "texto": "2.8",
+    "valor": 2.8,
+    "hecho": "corregido_ejecutivos_pts",
+    "ok": true
+   },
+   {
+    "parrafo": "parrafo_1",
+    "inicio": 197,
+    "fin": 201,
+    "texto": "14.7",
+    "valor": 14.7,
+    "hecho": "ingenuo_ejecutivos_pts",
+    "ok": true
+   },
+   {
+    "parrafo": "parrafo_2",
+    "inicio": 14,
+    "fin": 16,
+    "texto": "91",
+    "valor": 91.0,
+    "hecho": "uplift_pct_del_maximo",
+    "ok": true
+   },
+   {
+    "parrafo": "parrafo_2",
+    "inicio": 59,
+    "fin": 61,
+    "texto": "64",
+    "valor": 64.0,
+    "hecho": "clasico_pct_del_maximo",
+    "ok": true
+   },
+   {
+    "parrafo": "parrafo_2",
+    "inicio": 76,
+    "fin": 78,
+    "texto": "37",
+    "valor": 37.0,
+    "hecho": "clasico_pct_seguros",
+    "ok": true
+   },
+   {
+    "parrafo": "parrafo_2",
+    "inicio": 122,
+    "fin": 132,
+    "texto": "2026-12-04",
+    "valor": "2026-12-04",
+    "hecho": "fecha_mercado",
+    "ok": true
+   },
+   {
+    "parrafo": "parrafo_2",
+    "inicio": 155,
+    "fin": 160,
+    "texto": "74.99",
+    "valor": 74.99,
+    "hecho": "tasa_promedio_mercado_pct",
+    "ok": true
+   },
+   {
+    "parrafo": "parrafo_2",
+    "inicio": 187,
+    "fin": 192,
+    "texto": "33.16",
+    "valor": 33.16,
+    "hecho": "tasa_mas_barata_pct",
+    "ok": true
+   },
+   {
+    "parrafo": "recomendacion_0",
+    "inicio": 32,
+    "fin": 35,
+    "texto": "2.8",
+    "valor": 2.8,
+    "hecho": "corregido_ejecutivos_pts",
+    "ok": true
+   },
+   {
+    "parrafo": "titular",
+    "inicio": 88,
+    "fin": 91,
+    "texto": "1.9",
+    "valor": 1.9,
+    "hecho": "efecto_experimento_pts",
+    "ok": true
+   }
+  ]
+ },
+ "intentos": [
+  {
+   "intento": 1,
+   "aprobado": true,
+   "cifras_sin_respaldo": []
+  }
+ ],
+ "titular": "La campaña elevó la activación observada, con mayor opt-out y un efecto experimental de 1.9 puntos",
  "parrafos": [
-  "El experimento muestra que la campaña sube la activación de 18.4% a 20.3%, es decir, +1.9 puntos. La comparación ingenua del reporte, que decía +14.7 puntos, estaba inflada por la forma en que los ejecutivos eligieron a los clientes; corregida, da +2.8 puntos.",
-  "El costo: las bajas de comunicaciones pasan de 1.1% a 2.2% (2.0 veces). La mora no cambia de forma significativa.",
-  "El modelo clásico, que elige a quien más activa, captura el 64% del máximo posible y gasta el 37% de la campaña en clientes que activaban igual. El modelo de uplift captura el 91%."
+  "En una ventana de 90 días y con un control diseñado de 10%, el experimento estimó un efecto de 1.9 puntos. La activación fue 18.4% en el control y 20.3% en la campaña.",
+  "El opt-out fue 1.1% en el control y 2.2% en la campaña, equivalente a 2.0 veces. No se observó un cambio significativo en mora. Para ejecutivos, la estimación corregida fue de 2.8 puntos, frente a 14.7 puntos en la lectura ingenua.",
+  "El uplift fue 91% del máximo; el producto clásico registró 64% del máximo y 37% en seguros. Como referencia de mercado al 2026-12-04, la tasa promedio fue 74.99% y la tasa más barata fue 33.16%, correspondiente a GNB."
  ],
  "recomendaciones": [
-  "Escalar la campaña solo a los clientes que el modelo de uplift prioriza.",
-  "Excluir a los clientes con alto riesgo de darse de baja antes de enviar.",
-  "Revisar la oferta frente al mercado: el promedio de tarjetas es 74.99% y la más barata es GNB con 33.16% (SBS, 2026-12-04)."
+  "Usar la estimación corregida de 2.8 puntos como referencia para evaluar el desempeño de la campaña y evitar basar decisiones en la lectura ingenua.",
+  "Analizar las causas del mayor opt-out antes de considerar una ampliación de la campaña.",
+  "Dar seguimiento a activación, opt-out y mora, y revisar la posición de tasas frente a las referencias de mercado disponibles."
  ]
 }

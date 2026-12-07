@@ -22,7 +22,7 @@ from analysis.causal import did, iv, propensity
 from analysis.experiments import ab_test
 from analysis.experiments.peeking import simular
 from analysis.uplift.meta_learners import curva_qini, entrenar_todos, validar_contra_verdad
-from narrative.hechos import resumen_plantilla
+from narrative.generar import generar as generar_resumen
 
 SALIDA = Path("web/public/data")
 
@@ -111,11 +111,16 @@ def construir(datos: str | Path = "data/raw/synthetic",
         "clientes_test": len(test),
     })
 
-    _escribir("resumen", resumen_plantilla(SALIDA))
+    _escribir("resumen", generar_resumen(SALIDA))  # LLM + verificador, o plantilla si no hay clave
 
     _escribir("meta", {"generado_en": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                        "verdad": verdad})
 
 
 if __name__ == "__main__":
+    try:
+        from dotenv import load_dotenv
+        load_dotenv()  # OPENAI_API_KEY y OPENAI_MODEL desde .env, si existe
+    except ImportError:
+        pass
     construir()

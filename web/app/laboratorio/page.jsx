@@ -1,24 +1,26 @@
 import Link from "next/link";
+import { PASOS } from "@/components/PasoLab";
 
 export const metadata = { title: "Laboratorio · Campaign Lab" };
-
-const HERRAMIENTAS = [
-  ["/laboratorio/disenar", "Diseñar", "Calculadora completa de tamaño de muestra, poder y efecto mínimo detectable."],
-  ["/laboratorio/medir", "Medir", "Resultados del A/B, CUPED, guardrails, métodos causales y balance de grupos."],
-  ["/laboratorio/a-quien", "¿A quién?", "Curva Qini, validación de los modelos de uplift y efecto por segmento."],
-  ["/laboratorio/mercado", "Mercado", "Tasas reales de tarjetas por banco y su evolución, extraídas de la SBS."],
-];
 
 export default function Laboratorio() {
   return (
     <>
-      <h1>Laboratorio</h1>
-      <p className="bajada">El detalle técnico detrás de la historia: todas las tablas, métricas y herramientas.</p>
-      <div className="grilla">
-        {HERRAMIENTAS.map(([href, titulo, texto]) => (
-          <Link key={href} href={href} className="tarjeta"><h3>{titulo}</h3><span className="etiqueta">{texto}</span></Link>
+      <h1>Laboratorio: hazlo tú</h1>
+      <p className="porque">
+        Eres el analista del Banco Andino. Te piden lanzar la campaña de la tarjeta con cashback, medir
+        si funcionó y recomendar qué hacer. Vas a recorrer el mismo camino que haría un equipo de
+        datos, en cinco pasos, con todo el detalle técnico.
+      </p>
+      <div style={{ display: "grid", gap: "0.75rem" }}>
+        {PASOS.map((p, i) => (
+          <Link key={p.slug} href={`/laboratorio/${p.slug}`} className="tarjeta">
+            <h3>Paso {i + 1} · {p.titulo}</h3>
+            <span className="etiqueta">{p.resumen}</span>
+          </Link>
         ))}
       </div>
+      <Link href="/laboratorio/disenar" className="boton-grande">Empezar por el paso 1 →</Link>
     </>
   );
 }
