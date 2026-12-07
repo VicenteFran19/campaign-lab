@@ -1,0 +1,32 @@
+{
+ "modo": "plantilla",
+ "verificado": null,
+ "hechos": {
+  "efecto_experimento_pts": 1.9,
+  "activacion_control_pct": 18.4,
+  "activacion_campana_pct": 20.3,
+  "opt_out_control_pct": 1.1,
+  "opt_out_campana_pct": 2.2,
+  "mora_cambio_significativo": false,
+  "ingenuo_ejecutivos_pts": 14.7,
+  "corregido_ejecutivos_pts": 2.8,
+  "uplift_pct_del_maximo": 91,
+  "clasico_pct_del_maximo": 64,
+  "clasico_pct_seguros": 37,
+  "fecha_mercado": "2026-12-04",
+  "tasa_promedio_mercado_pct": 74.99,
+  "banco_mas_barato": "GNB",
+  "tasa_mas_barata_pct": 33.16
+ },
+ "titular": "La campaña funciona (+1.9 pts), pero hay que elegir mejor a quién enviarla.",
+ "parrafos": [
+  "El experimento muestra que la campaña sube la activación de 18.4% a 20.3%, es decir, +1.9 puntos. La comparación ingenua del reporte, que decía +14.7 puntos, estaba inflada por la forma en que los ejecutivos eligieron a los clientes; corregida, da +2.8 puntos.",
+  "El costo: las bajas de comunicaciones pasan de 1.1% a 2.2% (2.0 veces). La mora no cambia de forma significativa.",
+  "El modelo clásico, que elige a quien más activa, captura el 64% del máximo posible y gasta el 37% de la campaña en clientes que activaban igual. El modelo de uplift captura el 91%."
+ ],
+ "recomendaciones": [
+  "Escalar la campaña solo a los clientes que el modelo de uplift prioriza.",
+  "Excluir a los clientes con alto riesgo de darse de baja antes de enviar.",
+  "Revisar la oferta frente al mercado: el promedio de tarjetas es 74.99% y la más barata es GNB con 33.16% (SBS, 2026-12-04)."
+ ]
+}

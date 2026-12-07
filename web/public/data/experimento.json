@@ -52,5 +52,10 @@
    "z": 7.39955,
    "p_valor": 0.0
   }
+ },
+ "peeking": {
+  "falsos_positivos_mirando_al_final": 0.056,
+  "falsos_positivos_mirando_cada_dia": 0.286,
+  "alpha_prometido": 0.05
  }
 }
