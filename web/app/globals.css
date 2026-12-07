@@ -1,0 +1,91 @@
+:root {
+  --fondo: #fafaf9;
+  --tarjeta: #ffffff;
+  --texto: #1c1917;
+  --suave: #78716c;
+  --borde: #e7e5e4;
+  --acento: #0f766e;
+  --acento-suave: #ccfbf1;
+  --alerta: #b45309;
+  --malo: #b91c1c;
+  --fuente: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--fuente);
+  line-height: 1.6;
+}
+
+a { color: var(--acento); }
+
+.nav {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1rem 2rem;
+  border-bottom: 1px solid var(--borde);
+  background: var(--tarjeta);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  flex-wrap: wrap;
+}
+.nav .marca { font-weight: 700; color: var(--texto); text-decoration: none; margin-right: auto; }
+.nav a { text-decoration: none; color: var(--suave); font-size: 0.95rem; }
+.nav a:hover { color: var(--texto); }
+
+main { max-width: 1040px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+
+h1 { font-size: 2.2rem; line-height: 1.2; margin: 0 0 0.75rem; letter-spacing: -0.02em; }
+h2 { font-size: 1.4rem; margin: 2.5rem 0 0.75rem; letter-spacing: -0.01em; }
+h3 { font-size: 1.05rem; margin: 0 0 0.5rem; }
+.bajada { font-size: 1.15rem; color: var(--suave); max-width: 720px; }
+
+.grilla { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+.tarjeta {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+
+.cifra { font-size: 1.9rem; font-weight: 700; letter-spacing: -0.02em; }
+.etiqueta { font-size: 0.85rem; color: var(--suave); }
+.ok { color: var(--acento); }
+.alerta { color: var(--alerta); }
+.malo { color: var(--malo); }
+
+.nota {
+  border-left: 3px solid var(--acento);
+  background: var(--acento-suave);
+  padding: 0.9rem 1.1rem;
+  border-radius: 0 8px 8px 0;
+  margin: 1.5rem 0;
+}
+
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th, td { padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--borde); text-align: left; }
+th { color: var(--suave); font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+label { display: block; font-size: 0.9rem; color: var(--suave); margin-bottom: 0.25rem; }
+input[type="number"], select {
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  font: inherit;
+  background: var(--tarjeta);
+}
+
+footer { text-align: center; color: var(--suave); font-size: 0.85rem; padding: 2rem; border-top: 1px solid var(--borde); }
+
+a.tarjeta { text-decoration: none; color: inherit; transition: border-color 0.15s; }
+a.tarjeta:hover { border-color: var(--acento); }
+a.tarjeta h3 { color: var(--acento); }
