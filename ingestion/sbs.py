@@ -23,6 +23,9 @@ from bs4 import BeautifulSoup
 URL = "https://www.sbs.gob.pe/app/pp/EstadisticasSAEEPortal/Paginas/TIActivaTipoCreditoEmpresa.aspx?tip=B"
 PREFIJO = "ctl00_cphContent_"
 GRILLAS = {"MN": "rpgActualMn", "ME": "rpgActualMex"}  # moneda nacional / extranjera
+AGENTE = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+          "(KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36")
+DEPURACION = Path("data/debug/sbs")
 
 
 # ---------------------------------------------------------------------------
@@ -34,14 +37,33 @@ def descargar_html(fecha: date | None = None, headless: bool = True) -> str:
 
     with sync_playwright() as p:
         navegador = p.chromium.launch(headless=headless)
-        pagina = navegador.new_page()
-        pagina.goto(URL, wait_until="networkidle", timeout=60_000)
-        if fecha is not None:
-            _elegir_fecha(pagina, fecha)
-        pagina.locator(f"#{PREFIJO}{GRILLAS['MN']}_ctl00_DataZone_DT").wait_for(timeout=30_000)
-        html = pagina.content()
-        navegador.close()
+        # En modo headless Chrome se anuncia como "HeadlessChrome" y algunos portales lo bloquean.
+        # Se presenta como un navegador normal de Lima.
+        contexto = navegador.new_context(user_agent=AGENTE, locale="es-PE", timezone_id="America/Lima",
+                                         viewport={"width": 1366, "height": 900})
+        pagina = contexto.new_page()
+        try:
+            pagina.goto(URL, wait_until="networkidle", timeout=60_000)
+            if fecha is not None:
+                _elegir_fecha(pagina, fecha)
+            pagina.locator(f"#{PREFIJO}{GRILLAS['MN']}_ctl00_DataZone_DT").wait_for(timeout=30_000)
+            html = pagina.content()
+        except Exception:
+            _guardar_evidencia(pagina)  # captura de lo que vio el navegador, para diagnosticar
+            raise
+        finally:
+            navegador.close()
     return html
+
+
+def _guardar_evidencia(pagina, carpeta: Path = DEPURACION) -> None:
+    try:
+        carpeta.mkdir(parents=True, exist_ok=True)
+        pagina.screenshot(path=str(carpeta / "pantalla.png"), full_page=True)
+        (carpeta / "pagina.html").write_text(pagina.content(), encoding="utf-8")
+        print(f"Evidencia guardada en {carpeta} | título: {pagina.title()!r} | url: {pagina.url}")
+    except Exception as e:  # la evidencia nunca debe tapar el error original
+        print(f"No se pudo guardar la evidencia: {e}")
 
 def _elegir_fecha(pagina, fecha: date) -> None:
     """Cambia la fecha con la API del control de Telerik y espera a que la página se actualice.
