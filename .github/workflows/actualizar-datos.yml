@@ -1,5 +1,6 @@
 # Actualización diaria: tasas SBS -> pipeline -> análisis -> resumen IA -> web.
-# Si cualquier paso falla (SBS caída, regla de calidad, test), no se publica nada
+# Si la SBS falla, se sigue con el histórico de tasas (y se guarda evidencia del fallo).
+# Si falla cualquier otro paso (test, regla de calidad, build), no se publica nada
 # y la web se queda con la última versión buena. GitHub te avisa por correo.
 name: Actualizar datos
 
@@ -20,9 +21,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
           cache: pip
@@ -43,10 +44,28 @@ jobs:
           mkdir -p data/raw/sbs
           if [ -d historico/sbs ]; then cp -r historico/sbs/. data/raw/sbs/; fi
 
+      # Si la SBS falla, el workflow sigue con el histórico: la web se actualiza igual
+      # con la última tasa conocida, y queda una captura de lo que vio el navegador.
       - name: Scraping SBS con Playwright
+        id: sbs
+        continue-on-error: true
         run: python -m ingestion.sbs
 
+      - name: Evidencia del fallo de la SBS
+        if: steps.sbs.outcome == 'failure'
+        uses: actions/upload-artifact@v5
+        with:
+          name: evidencia-sbs
+          path: data/debug/sbs/
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Avisar en el resumen de la corrida
+        if: steps.sbs.outcome == 'failure'
+        run: echo "⚠️ La SBS no respondió. Se publicó con la última tasa del histórico. Revisa el artefacto evidencia-sbs." >> "$GITHUB_STEP_SUMMARY"
+
       - name: Guardar el corte nuevo en el histórico (sin el HTML, para no inflar el repo)
+        if: steps.sbs.outcome == 'success'
         run: |
           mkdir -p historico/sbs
           rsync -a --exclude 'pagina.html' data/raw/sbs/ historico/sbs/
@@ -60,7 +79,7 @@ jobs:
           OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
         run: python -m export.build_json
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
