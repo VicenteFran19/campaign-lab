@@ -89,3 +89,68 @@ footer { text-align: center; color: var(--suave); font-size: 0.85rem; padding: 2
 a.tarjeta { text-decoration: none; color: inherit; transition: border-color 0.15s; }
 a.tarjeta:hover { border-color: var(--acento); }
 a.tarjeta h3 { color: var(--acento); }
+
+
+/* ---------- Historia ---------- */
+.indice { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.9rem; margin: 1.5rem 0 0; }
+.indice a { text-decoration: none; color: var(--suave); }
+.indice a:hover { color: var(--acento); }
+
+.acto { margin-top: 4.5rem; padding-top: 1rem; border-top: 2px solid var(--texto); }
+.acto-numero { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--acento); }
+.acto h2 { margin-top: 0.25rem; font-size: 1.8rem; }
+.capitulo { margin-top: 2.75rem; scroll-margin-top: 80px; }
+.capitulo h3 { font-size: 1.2rem; }
+.capitulo-numero { color: var(--suave); font-weight: 400; margin-right: 0.4rem; }
+.texto { max-width: 720px; }
+
+.interactivo { border-color: var(--acento); box-shadow: 0 0 0 3px var(--acento-suave); }
+.boton {
+  margin-top: 0.75rem; padding: 0.55rem 1rem; border: 0; border-radius: 8px;
+  background: var(--acento); color: white; font: inherit; font-weight: 600; cursor: pointer;
+}
+.boton:hover { filter: brightness(1.1); }
+input[type="range"] { width: 100%; accent-color: var(--acento); }
+.fila-slider { display: flex; gap: 1rem; align-items: center; }
+.cifra-chica { font-size: 1.3rem; white-space: nowrap; }
+
+.barras { display: grid; gap: 0.6rem; margin-top: 1rem; }
+.barra-fila { display: grid; grid-template-columns: minmax(120px, 230px) 1fr 90px; gap: 0.75rem; align-items: center; }
+.barra-nombre { font-size: 0.9rem; }
+.barra-pista { background: var(--fondo); border-radius: 6px; height: 22px; overflow: hidden; }
+.barra { height: 100%; border-radius: 6px; transition: width 0.4s ease; }
+.barra.ok { background: var(--acento); }
+.barra.malo { background: var(--malo); }
+.barra.suave { background: #a8a29e; }
+.barra-valor { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.interruptor { display: inline-flex; border: 1px solid var(--borde); border-radius: 8px; overflow: hidden; margin: 0.5rem 0 1.25rem; }
+.interruptor button { border: 0; background: var(--tarjeta); padding: 0.45rem 0.9rem; font: inherit; font-size: 0.9rem; cursor: pointer; color: var(--suave); }
+.interruptor button.activo { background: var(--acento); color: white; }
+
+.regla { position: relative; height: 34px; background: linear-gradient(var(--borde), var(--borde)) center / 100% 2px no-repeat; }
+.regla-cero { position: absolute; top: 4px; bottom: 4px; width: 1px; background: var(--texto); }
+.regla-ic { position: absolute; top: 11px; height: 12px; background: var(--acento-suave); border: 1px solid var(--acento); border-radius: 6px; }
+.regla-real { position: absolute; top: 2px; width: 3px; height: 30px; margin-left: -1px; background: var(--texto); }
+.regla-punto { position: absolute; top: 9px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; transition: left 0.5s ease; }
+.regla-punto.ok { background: var(--acento); }
+.regla-punto.malo { background: var(--malo); }
+.leyenda { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 0.75rem; font-size: 0.92rem; }
+.punto { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 0.25rem; }
+.punto.ok { background: var(--acento); }
+.punto.malo { background: var(--malo); }
+.punto.real { background: var(--texto); border-radius: 2px; width: 4px; }
+
+.sello { display: inline-block; font-size: 0.8rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 999px; }
+.sello.ok { background: var(--acento-suave); color: var(--acento); }
+.sello.alerta { background: #fef3c7; color: var(--alerta); }
+
+.arquitectura { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); align-items: stretch; }
+.arquitectura .paso { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 10px; padding: 0.8rem; font-size: 0.88rem; }
+.arquitectura .paso strong { display: block; color: var(--acento); margin-bottom: 0.2rem; }
+
+@media (max-width: 640px) {
+  .barra-fila { grid-template-columns: 1fr 70px; }
+  .barra-nombre { grid-column: 1 / -1; }
+  h1 { font-size: 1.7rem; }
+}

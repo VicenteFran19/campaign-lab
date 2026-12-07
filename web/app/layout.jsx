@@ -12,14 +12,14 @@ export default function RootLayout({ children }) {
       <body>
         <nav className="nav">
           <Link href="/" className="marca">Campaign Lab</Link>
-          <Link href="/disenar">Diseñar</Link>
-          <Link href="/medir">Medir</Link>
-          <Link href="/a-quien">¿A quién?</Link>
-          <Link href="/mercado">Mercado</Link>
+          <Link href="/">Historia</Link>
+          <Link href="/laboratorio">Laboratorio</Link>
+          <Link href="/#arquitectura">Cómo está hecho</Link>
+          <a href="https://github.com/VicenteFran19/campaign-lab">GitHub</a>
         </nav>
         <main>{children}</main>
         <footer>
-          Datos de clientes sintéticos (Banco Andino, ficticio) · Tasas reales de la SBS ·{" "}
+          Clientes sintéticos (Banco Andino, ficticio) · Tasas reales de la SBS ·{" "}
           <a href="https://github.com/VicenteFran19/campaign-lab">Código en GitHub</a>
         </footer>
       </body>
