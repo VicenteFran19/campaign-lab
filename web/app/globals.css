@@ -90,7 +90,6 @@ a.tarjeta { text-decoration: none; color: inherit; transition: border-color 0.15
 a.tarjeta:hover { border-color: var(--acento); }
 a.tarjeta h3 { color: var(--acento); }
 
-
 /* ---------- Historia ---------- */
 .indice { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.9rem; margin: 1.5rem 0 0; }
 .indice a { text-decoration: none; color: var(--suave); }
