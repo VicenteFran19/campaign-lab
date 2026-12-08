@@ -174,5 +174,93 @@
   "promedio_sistema": 74.99,
   "diferencia_vs_promedio": 26.96,
   "ranking_mas_barata": 11
+ },
+ {
+  "fecha_corte": "2026-12-07",
+  "banco": "GNB",
+  "tasa_anual_pct": 33.36,
+  "promedio_sistema": 75.01,
+  "diferencia_vs_promedio": -41.65,
+  "ranking_mas_barata": 1
+ },
+ {
+  "fecha_corte": "2026-12-07",
+  "banco": "Bancom",
+  "tasa_anual_pct": 33.88,
+  "promedio_sistema": 75.01,
+  "diferencia_vs_promedio": -41.13,
+  "ranking_mas_barata": 2
+ },
+ {
+  "fecha_corte": "2026-12-07",
+  "banco": "Pichincha",
+  "tasa_anual_pct": 48.36,
+  "promedio_sistema": 75.01,
+  "diferencia_vs_promedio": -26.65,
+  "ranking_mas_barata": 3
+ },
+ {
+  "fecha_corte": "2026-12-07",
+  "banco": "BIF",
+  "tasa_anual_pct": 61.62,
+  "promedio_sistema": 75.01,
+  "diferencia_vs_promedio": -13.39,
+  "ranking_mas_barata": 4
+ },
+ {
+  "fecha_corte": "2026-12-07",
+  "banco": "Scotiabank",
+  "tasa_anual_pct": 65.62,
+  "promedio_sistema": 75.01,
+  "diferencia_vs_promedio": -9.39,
+  "ranking_mas_barata": 5
+ },
+ {
+  "fecha_corte": "2026-12-07",
+  "banco": "Interbank",
+  "tasa_anual_pct": 68.75,
+  "promedio_sistema": 75.01,
+  "diferencia_vs_promedio": -6.26,
+  "ranking_mas_barata": 6
+ },
+ {
+  "fecha_corte": "2026-12-07",
+  "banco": "Crédito",
+  "tasa_anual_pct": 71.88,
+  "promedio_sistema": 75.01,
+  "diferencia_vs_promedio": -3.13,
+  "ranking_mas_barata": 7
+ },
+ {
+  "fecha_corte": "2026-12-07",
+  "banco": "BBVA",
+  "tasa_anual_pct": 78.73,
+  "promedio_sistema": 75.01,
+  "diferencia_vs_promedio": 3.72,
+  "ranking_mas_barata": 8
+ },
+ {
+  "fecha_corte": "2026-12-07",
+  "banco": "Falabella",
+  "tasa_anual_pct": 88.43,
+  "promedio_sistema": 75.01,
+  "diferencia_vs_promedio": 13.42,
+  "ranking_mas_barata": 9
+ },
+ {
+  "fecha_corte": "2026-12-07",
+  "banco": "Santander Cons. Bank",
+  "tasa_anual_pct": 101.12,
+  "promedio_sistema": 75.01,
+  "diferencia_vs_promedio": 26.11,
+  "ranking_mas_barata": 10
+ },
+ {
+  "fecha_corte": "2026-12-07",
+  "banco": "Ripley",
+  "tasa_anual_pct": 101.68,
+  "promedio_sistema": 75.01,
+  "diferencia_vs_promedio": 26.67,
+  "ranking_mas_barata": 11
  }
 ]
