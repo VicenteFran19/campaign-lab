@@ -20,14 +20,14 @@
   "tasa_mas_barata_pct": 33.36
  },
  "version_prompt": "v1",
- "generado_en": "2026-12-08T03:00:14+00:00",
+ "generado_en": "2026-12-09T00:07:44+00:00",
  "modo": "llm",
  "modelo": "gpt-6-luna",
  "verificado": true,
  "verificacion": {
   "aprobado": true,
-  "cifras_totales": 18,
-  "cifras_verificadas": 18,
+  "cifras_totales": 17,
+  "cifras_verificadas": 17,
   "cifras_sin_respaldo": [],
   "palabras_prohibidas": [],
   "estructura_ok": true,
@@ -43,8 +43,8 @@
    },
    {
     "parrafo": "parrafo_0",
-    "inicio": 54,
-    "fin": 56,
+    "inicio": 55,
+    "fin": 57,
     "texto": "10",
     "valor": 10.0,
     "hecho": "control_disenado_pct",
@@ -52,8 +52,8 @@
    },
    {
     "parrafo": "parrafo_0",
-    "inicio": 89,
-    "fin": 92,
+    "inicio": 93,
+    "fin": 96,
     "texto": "1.9",
     "valor": 1.9,
     "hecho": "efecto_experimento_pts",
@@ -61,8 +61,8 @@
    },
    {
     "parrafo": "parrafo_0",
-    "inicio": 122,
-    "fin": 126,
+    "inicio": 126,
+    "fin": 130,
     "texto": "20.3",
     "valor": 20.3,
     "hecho": "activacion_campana_pct",
@@ -70,8 +70,8 @@
    },
    {
     "parrafo": "parrafo_0",
-    "inicio": 144,
-    "fin": 148,
+    "inicio": 148,
+    "fin": 152,
     "texto": "18.4",
     "valor": 18.4,
     "hecho": "activacion_control_pct",
@@ -97,8 +97,8 @@
    },
    {
     "parrafo": "parrafo_1",
-    "inicio": 72,
-    "fin": 75,
+    "inicio": 70,
+    "fin": 73,
     "texto": "2.0",
     "valor": 2.0,
     "hecho": "opt_out_veces",
@@ -133,8 +133,8 @@
    },
    {
     "parrafo": "parrafo_2",
-    "inicio": 175,
-    "fin": 177,
+    "inicio": 140,
+    "fin": 142,
     "texto": "64",
     "valor": 64.0,
     "hecho": "clasico_pct_del_maximo",
@@ -142,8 +142,8 @@
    },
    {
     "parrafo": "parrafo_2",
-    "inicio": 192,
-    "fin": 194,
+    "inicio": 188,
+    "fin": 190,
     "texto": "37",
     "valor": 37.0,
     "hecho": "clasico_pct_seguros",
@@ -151,8 +151,8 @@
    },
    {
     "parrafo": "parrafo_2",
-    "inicio": 238,
-    "fin": 248,
+    "inicio": 207,
+    "fin": 217,
     "texto": "2026-12-07",
     "valor": "2026-12-07",
     "hecho": "fecha_mercado",
@@ -160,8 +160,8 @@
    },
    {
     "parrafo": "parrafo_2",
-    "inicio": 274,
-    "fin": 279,
+    "inicio": 251,
+    "fin": 256,
     "texto": "75.01",
     "valor": 75.01,
     "hecho": "tasa_promedio_mercado_pct",
@@ -169,29 +169,20 @@
    },
    {
     "parrafo": "parrafo_2",
-    "inicio": 318,
-    "fin": 323,
+    "inicio": 292,
+    "fin": 297,
     "texto": "33.36",
     "valor": 33.36,
     "hecho": "tasa_mas_barata_pct",
     "ok": true
    },
    {
-    "parrafo": "recomendacion_0",
+    "parrafo": "recomendacion_1",
     "inicio": 32,
     "fin": 35,
     "texto": "2.8",
     "valor": 2.8,
     "hecho": "corregido_ejecutivos_pts",
-    "ok": true
-   },
-   {
-    "parrafo": "recomendacion_0",
-    "inicio": 137,
-    "fin": 141,
-    "texto": "14.7",
-    "valor": 14.7,
-    "hecho": "ingenuo_ejecutivos_pts",
     "ok": true
    }
   ]
@@ -203,15 +194,15 @@
    "cifras_sin_respaldo": []
   }
  ],
- "titular": "La campaña elevó la activación, con mayor opt-out y un efecto experimental moderado",
+ "titular": "La campaña mostró un efecto experimental positivo, junto con una mayor tasa de opt-out",
  "parrafos": [
-  "En una ventana de 90 días, con un control diseñado de 10%, el efecto experimental fue de 1.9 puntos. La activación fue de 20.3% en campaña y de 18.4% en control.",
-  "El opt-out fue de 2.2% en campaña y de 1.1% en control, una relación de 2.0 veces. No se observó un cambio significativo en mora.",
-  "La estimación ingenua para ejecutivos fue de 14.7 puntos y la corregida, de 2.8 puntos. El uplift reportado fue de 91% del máximo; los indicadores del producto clásico fueron 64% del máximo y 37% en seguros. Como referencia de mercado al 2026-12-07, la tasa promedio fue de 75.01%; GNB registró la tasa más barata, de 33.36%."
+  "En una ventana de 90 días y con un control diseñado de 10%, el efecto del experimento fue de 1.9 puntos. La activación fue de 20.3% en campaña y de 18.4% en control.",
+  "El opt-out fue de 2.2% en campaña y de 1.1% en control, equivalente a 2.0 veces. No se observó un cambio significativo en mora.",
+  "La estimación ingenua para ejecutivos fue de 14.7 puntos y la corregida, de 2.8 puntos. El producto uplift alcanzó 91% del máximo, frente a 64% del máximo para clásico; clásico representó 37% de seguros. Al 2026-12-07, la tasa promedio de mercado fue 75.01% y la tasa más barata, de GNB, fue 33.36%."
  ],
  "recomendaciones": [
-  "Usar la estimación corregida de 2.8 puntos como referencia para valorar el efecto, y evitar basar decisiones en la estimación ingenua de 14.7 puntos.",
-  "Revisar los elementos de la campaña asociados con el opt-out y monitorear su evolución junto con la activación y la mora.",
-  "Contrastar el posicionamiento de tasas y los indicadores del producto con la referencia de mercado y evaluar ajustes antes de ampliar la campaña."
+  "Dar seguimiento al opt-out por grupo y considerar este indicador junto con la activación al evaluar la campaña.",
+  "Usar la estimación corregida de 2.8 puntos como referencia para la evaluación, diferenciándola de la estimación ingenua para ejecutivos.",
+  "Revisar el desempeño de uplift, clásico y seguros, y mantener la tasa de mercado como contexto para el análisis de la oferta."
  ]
 }
