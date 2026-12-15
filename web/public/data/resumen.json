@@ -14,28 +14,28 @@
   "uplift_pct_del_maximo": 91,
   "clasico_pct_del_maximo": 64,
   "clasico_pct_seguros": 37,
-  "fecha_mercado": "2026-12-11",
-  "tasa_promedio_mercado_pct": 75.19,
+  "fecha_mercado": "2026-12-14",
+  "tasa_promedio_mercado_pct": 75.3,
   "banco_mas_barato": "Bancom",
   "tasa_mas_barata_pct": 34.08
  },
  "version_prompt": "v1",
- "generado_en": "2026-12-12T06:35:25+00:00",
+ "generado_en": "2026-12-15T10:50:54+00:00",
  "modo": "llm",
  "modelo": "gpt-6-luna",
  "verificado": true,
  "verificacion": {
   "aprobado": true,
-  "cifras_totales": 18,
-  "cifras_verificadas": 18,
+  "cifras_totales": 19,
+  "cifras_verificadas": 19,
   "cifras_sin_respaldo": [],
   "palabras_prohibidas": [],
   "estructura_ok": true,
   "cifras": [
    {
     "parrafo": "parrafo_0",
-    "inicio": 48,
-    "fin": 50,
+    "inicio": 18,
+    "fin": 20,
     "texto": "90",
     "valor": 90.0,
     "hecho": "ventana_dias",
@@ -43,8 +43,8 @@
    },
    {
     "parrafo": "parrafo_0",
-    "inicio": 84,
-    "fin": 86,
+    "inicio": 55,
+    "fin": 57,
     "texto": "10",
     "valor": 10.0,
     "hecho": "control_disenado_pct",
@@ -52,8 +52,8 @@
    },
    {
     "parrafo": "parrafo_0",
-    "inicio": 116,
-    "fin": 119,
+    "inicio": 93,
+    "fin": 96,
     "texto": "1.9",
     "valor": 1.9,
     "hecho": "efecto_experimento_pts",
@@ -61,8 +61,8 @@
    },
    {
     "parrafo": "parrafo_0",
-    "inicio": 149,
-    "fin": 153,
+    "inicio": 126,
+    "fin": 130,
     "texto": "20.3",
     "valor": 20.3,
     "hecho": "activacion_campana_pct",
@@ -70,8 +70,8 @@
    },
    {
     "parrafo": "parrafo_0",
-    "inicio": 174,
-    "fin": 178,
+    "inicio": 151,
+    "fin": 155,
     "texto": "18.4",
     "valor": 18.4,
     "hecho": "activacion_control_pct",
@@ -97,53 +97,53 @@
    },
    {
     "parrafo": "parrafo_1",
-    "inicio": 76,
-    "fin": 79,
+    "inicio": 62,
+    "fin": 65,
     "texto": "2.0",
     "valor": 2.0,
     "hecho": "opt_out_veces",
     "ok": true
    },
    {
-    "parrafo": "parrafo_2",
-    "inicio": 45,
-    "fin": 49,
+    "parrafo": "parrafo_1",
+    "inicio": 165,
+    "fin": 169,
     "texto": "14.7",
     "valor": 14.7,
     "hecho": "ingenuo_ejecutivos_pts",
     "ok": true
    },
    {
-    "parrafo": "parrafo_2",
-    "inicio": 76,
-    "fin": 79,
+    "parrafo": "parrafo_1",
+    "inicio": 196,
+    "fin": 199,
     "texto": "2.8",
     "valor": 2.8,
     "hecho": "corregido_ejecutivos_pts",
     "ok": true
    },
    {
-    "parrafo": "parrafo_2",
-    "inicio": 106,
-    "fin": 108,
+    "parrafo": "parrafo_1",
+    "inicio": 229,
+    "fin": 231,
     "texto": "91",
     "valor": 91.0,
     "hecho": "uplift_pct_del_maximo",
     "ok": true
    },
    {
-    "parrafo": "parrafo_2",
-    "inicio": 150,
-    "fin": 152,
+    "parrafo": "parrafo_1",
+    "inicio": 289,
+    "fin": 291,
     "texto": "64",
     "valor": 64.0,
     "hecho": "clasico_pct_del_maximo",
     "ok": true
    },
    {
-    "parrafo": "parrafo_2",
-    "inicio": 178,
-    "fin": 180,
+    "parrafo": "parrafo_1",
+    "inicio": 322,
+    "fin": 324,
     "texto": "37",
     "valor": 37.0,
     "hecho": "clasico_pct_seguros",
@@ -151,33 +151,33 @@
    },
    {
     "parrafo": "parrafo_2",
-    "inicio": 197,
-    "fin": 207,
-    "texto": "2026-12-11",
-    "valor": "2026-12-11",
+    "inicio": 3,
+    "fin": 13,
+    "texto": "2026-12-14",
+    "valor": "2026-12-14",
     "hecho": "fecha_mercado",
     "ok": true
    },
    {
     "parrafo": "parrafo_2",
-    "inicio": 244,
-    "fin": 249,
-    "texto": "75.19",
-    "valor": 75.19,
+    "inicio": 50,
+    "fin": 54,
+    "texto": "75.3",
+    "valor": 75.3,
     "hecho": "tasa_promedio_mercado_pct",
     "ok": true
    },
    {
     "parrafo": "parrafo_2",
-    "inicio": 291,
-    "fin": 296,
+    "inicio": 96,
+    "fin": 101,
     "texto": "34.08",
     "valor": 34.08,
     "hecho": "tasa_mas_barata_pct",
     "ok": true
    },
    {
-    "parrafo": "recomendacion_0",
+    "parrafo": "recomendacion_1",
     "inicio": 32,
     "fin": 35,
     "texto": "2.8",
@@ -186,12 +186,21 @@
     "ok": true
    },
    {
-    "parrafo": "recomendacion_0",
-    "inicio": 124,
-    "fin": 128,
+    "parrafo": "recomendacion_1",
+    "inicio": 131,
+    "fin": 135,
     "texto": "14.7",
     "valor": 14.7,
     "hecho": "ingenuo_ejecutivos_pts",
+    "ok": true
+   },
+   {
+    "parrafo": "titular",
+    "inicio": 78,
+    "fin": 81,
+    "texto": "1.9",
+    "valor": 1.9,
+    "hecho": "efecto_experimento_pts",
     "ok": true
    }
   ]
@@ -203,15 +212,15 @@
    "cifras_sin_respaldo": []
   }
  ],
- "titular": "La campaña muestra un efecto positivo en activación y una mayor tasa de opt-out",
+ "titular": "La campaña elevó la activación, con mayor opt-out y un efecto experimental de 1.9 puntos",
  "parrafos": [
-  "El experimento se evaluó durante una ventana de 90 días, con un control diseñado de 10%. El efecto reportado fue de 1.9 puntos; la activación fue de 20.3% en la campaña y de 18.4% en el control.",
-  "El opt-out fue de 2.2% en la campaña y de 1.1% en el control, equivalente a 2.0 veces. No se observó un cambio significativo en mora.",
-  "La estimación ingenua para ejecutivos fue de 14.7 puntos y la corregida, de 2.8 puntos. El uplift llegó a 91% del máximo; el producto clásico alcanzó 64% del máximo y representó 37% de seguros. Al 2026-12-11, la tasa promedio de mercado fue de 75.19%; Bancom registró la tasa más barata, de 34.08%."
+  "En una ventana de 90 días y con un control diseñado de 10%, el efecto del experimento fue de 1.9 puntos. La activación fue de 20.3% en la campaña y de 18.4% en el control.",
+  "El opt-out fue de 2.2% en la campaña y de 1.1% en el control: 2.0 veces. No se observó un cambio significativo en mora. La estimación ingenua para ejecutivos fue de 14.7 puntos y la corregida, de 2.8 puntos; el uplift representó 91% del máximo. En el segmento clásico, el indicador fue de 64% del máximo y los seguros, de 37%.",
+  "Al 2026-12-14, la tasa promedio de mercado fue de 75.3%. Bancom registró la tasa más barata, de 34.08%."
  ],
  "recomendaciones": [
-  "Usar la estimación corregida de 2.8 puntos como referencia para evaluar el efecto, diferenciándola de la lectura ingenua de 14.7 puntos.",
-  "Revisar los motivos del mayor opt-out en la campaña y monitorear su evolución en futuras mediciones.",
-  "Mantener seguimiento de activación y mora, y evaluar por separado el desempeño del producto clásico y de seguros."
+  "Mantener el seguimiento del opt-out junto con la activación en próximas evaluaciones de la campaña.",
+  "Usar la estimación corregida de 2.8 puntos como referencia para la evaluación ejecutiva y distinguirla de la estimación ingenua de 14.7 puntos.",
+  "Revisar la posición de tasas de la oferta frente al mercado y evaluar por separado los resultados del segmento clásico y de seguros."
  ]
 }
