@@ -20,7 +20,7 @@
   "tasa_mas_barata_pct": 34.33
  },
  "version_prompt": "v1",
- "generado_en": "2026-12-17T18:28:16+00:00",
+ "generado_en": "2026-12-18T18:09:03+00:00",
  "modo": "llm",
  "modelo": "gpt-6-luna",
  "verificado": true,
@@ -43,17 +43,8 @@
    },
    {
     "parrafo": "parrafo_0",
-    "inicio": 62,
-    "fin": 65,
-    "texto": "1.9",
-    "valor": 1.9,
-    "hecho": "efecto_experimento_pts",
-    "ok": true
-   },
-   {
-    "parrafo": "parrafo_0",
-    "inicio": 101,
-    "fin": 103,
+    "inicio": 55,
+    "fin": 57,
     "texto": "10",
     "valor": 10.0,
     "hecho": "control_disenado_pct",
@@ -61,8 +52,17 @@
    },
    {
     "parrafo": "parrafo_0",
-    "inicio": 124,
-    "fin": 128,
+    "inicio": 93,
+    "fin": 96,
+    "texto": "1.9",
+    "valor": 1.9,
+    "hecho": "efecto_experimento_pts",
+    "ok": true
+   },
+   {
+    "parrafo": "parrafo_0",
+    "inicio": 126,
+    "fin": 130,
     "texto": "20.3",
     "valor": 20.3,
     "hecho": "activacion_campana_pct",
@@ -70,8 +70,8 @@
    },
    {
     "parrafo": "parrafo_0",
-    "inicio": 143,
-    "fin": 147,
+    "inicio": 155,
+    "fin": 159,
     "texto": "18.4",
     "valor": 18.4,
     "hecho": "activacion_control_pct",
@@ -79,8 +79,8 @@
    },
    {
     "parrafo": "parrafo_1",
-    "inicio": 15,
-    "fin": 18,
+    "inicio": 18,
+    "fin": 21,
     "texto": "2.2",
     "valor": 2.2,
     "hecho": "opt_out_campana_pct",
@@ -88,8 +88,8 @@
    },
    {
     "parrafo": "parrafo_1",
-    "inicio": 33,
-    "fin": 36,
+    "inicio": 42,
+    "fin": 45,
     "texto": "1.1",
     "valor": 1.1,
     "hecho": "opt_out_control_pct",
@@ -97,8 +97,8 @@
    },
    {
     "parrafo": "parrafo_1",
-    "inicio": 64,
-    "fin": 67,
+    "inicio": 92,
+    "fin": 95,
     "texto": "2.0",
     "valor": 2.0,
     "hecho": "opt_out_veces",
@@ -142,8 +142,8 @@
    },
    {
     "parrafo": "parrafo_2",
-    "inicio": 183,
-    "fin": 185,
+    "inicio": 161,
+    "fin": 163,
     "texto": "37",
     "valor": 37.0,
     "hecho": "clasico_pct_seguros",
@@ -151,8 +151,8 @@
    },
    {
     "parrafo": "parrafo_2",
-    "inicio": 191,
-    "fin": 201,
+    "inicio": 180,
+    "fin": 190,
     "texto": "2026-12-16",
     "valor": "2026-12-16",
     "hecho": "fecha_mercado",
@@ -160,8 +160,8 @@
    },
    {
     "parrafo": "parrafo_2",
-    "inicio": 235,
-    "fin": 240,
+    "inicio": 224,
+    "fin": 229,
     "texto": "75.29",
     "valor": 75.29,
     "hecho": "tasa_promedio_mercado_pct",
@@ -169,8 +169,8 @@
    },
    {
     "parrafo": "parrafo_2",
-    "inicio": 267,
-    "fin": 272,
+    "inicio": 271,
+    "fin": 276,
     "texto": "34.33",
     "valor": 34.33,
     "hecho": "tasa_mas_barata_pct",
@@ -185,15 +185,15 @@
    "cifras_sin_respaldo": []
   }
  ],
- "titular": "La campaña elevó la activación, con mayor opt-out y sin cambio significativo en mora",
+ "titular": "La campaña elevó la activación frente al control, con mayor tasa de opt-out y sin cambio significativo en mora",
  "parrafos": [
-  "En una ventana de 90 días, el experimento estimó un efecto de 1.9 puntos, con un control diseñado de 10%. La activación fue 20.3% en campaña y 18.4% en control.",
-  "El opt-out fue 2.2% en campaña y 1.1% en control, equivalente a 2.0 veces. No se observó un cambio significativo en mora.",
-  "La estimación ingenua para ejecutivos fue de 14.7 puntos y la corregida, de 2.8 puntos. El uplift alcanzó 91% del máximo; el producto clásico, 64% del máximo, y los seguros clásicos, 37%. Al 2026-12-16, la tasa promedio de mercado fue 75.29% y la tasa más barata fue 34.33%, ofrecida por Bancom."
+  "En una ventana de 90 días, con un control diseñado del 10%, el efecto del experimento fue de 1.9 puntos. La activación fue de 20.3% en la campaña frente a 18.4% en el control.",
+  "El opt-out fue de 2.2% en la campaña y de 1.1% en el control, una diferencia reportada como 2.0 veces. No se observó un cambio significativo en mora.",
+  "La estimación ingenua para ejecutivos fue de 14.7 puntos y la corregida, de 2.8 puntos. El uplift alcanzó 91% del máximo; el segmento clásico, 64% del máximo, y 37% en seguros. Al 2026-12-16, la tasa promedio de mercado fue 75.29%; Bancom registró la tasa más barata, de 34.33%."
  ],
  "recomendaciones": [
-  "Usar la estimación corregida para evaluar el desempeño de la campaña y evitar tomar decisiones con la lectura ingenua.",
-  "Revisar los factores asociados al opt-out y probar ajustes de comunicación o segmentación, monitoreando su efecto junto con la activación.",
-  "Contrastar la propuesta del producto con las referencias de mercado y evaluar por separado el desempeño del producto clásico y de los seguros clásicos."
+  "Mantener la evaluación de la campaña con control experimental y dar seguimiento a la activación observada.",
+  "Monitorear el opt-out por segmento y revisar los elementos de la campaña asociados a este indicador.",
+  "Usar la estimación corregida para evaluar el desempeño de ejecutivos y revisar por separado los resultados de los segmentos clásico y seguros."
  ]
 }
