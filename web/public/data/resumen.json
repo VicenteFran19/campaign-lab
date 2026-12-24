@@ -20,14 +20,14 @@
   "tasa_mas_barata_pct": 34.33
  },
  "version_prompt": "v1",
- "generado_en": "2026-12-23T19:37:21+00:00",
+ "generado_en": "2026-12-24T19:33:03+00:00",
  "modo": "llm",
  "modelo": "gpt-6-luna",
  "verificado": true,
  "verificacion": {
   "aprobado": true,
-  "cifras_totales": 17,
-  "cifras_verificadas": 17,
+  "cifras_totales": 18,
+  "cifras_verificadas": 18,
   "cifras_sin_respaldo": [],
   "palabras_prohibidas": [],
   "estructura_ok": true,
@@ -52,8 +52,8 @@
    },
    {
     "parrafo": "parrafo_0",
-    "inicio": 93,
-    "fin": 96,
+    "inicio": 96,
+    "fin": 99,
     "texto": "1.9",
     "valor": 1.9,
     "hecho": "efecto_experimento_pts",
@@ -61,8 +61,8 @@
    },
    {
     "parrafo": "parrafo_0",
-    "inicio": 126,
-    "fin": 130,
+    "inicio": 137,
+    "fin": 141,
     "texto": "20.3",
     "valor": 20.3,
     "hecho": "activacion_campana_pct",
@@ -70,8 +70,8 @@
    },
    {
     "parrafo": "parrafo_0",
-    "inicio": 151,
-    "fin": 155,
+    "inicio": 153,
+    "fin": 157,
     "texto": "18.4",
     "valor": 18.4,
     "hecho": "activacion_control_pct",
@@ -79,8 +79,8 @@
    },
    {
     "parrafo": "parrafo_1",
-    "inicio": 18,
-    "fin": 21,
+    "inicio": 26,
+    "fin": 29,
     "texto": "2.2",
     "valor": 2.2,
     "hecho": "opt_out_campana_pct",
@@ -88,8 +88,8 @@
    },
    {
     "parrafo": "parrafo_1",
-    "inicio": 46,
-    "fin": 49,
+    "inicio": 41,
+    "fin": 44,
     "texto": "1.1",
     "valor": 1.1,
     "hecho": "opt_out_control_pct",
@@ -97,8 +97,8 @@
    },
    {
     "parrafo": "parrafo_1",
-    "inicio": 80,
-    "fin": 83,
+    "inicio": 76,
+    "fin": 79,
     "texto": "2.0",
     "valor": 2.0,
     "hecho": "opt_out_veces",
@@ -106,8 +106,8 @@
    },
    {
     "parrafo": "parrafo_1",
-    "inicio": 189,
-    "fin": 193,
+    "inicio": 176,
+    "fin": 180,
     "texto": "14.7",
     "valor": 14.7,
     "hecho": "ingenuo_ejecutivos_pts",
@@ -115,35 +115,35 @@
    },
    {
     "parrafo": "parrafo_1",
-    "inicio": 219,
-    "fin": 222,
+    "inicio": 203,
+    "fin": 206,
     "texto": "2.8",
     "valor": 2.8,
     "hecho": "corregido_ejecutivos_pts",
     "ok": true
    },
    {
-    "parrafo": "parrafo_2",
-    "inicio": 18,
-    "fin": 20,
+    "parrafo": "parrafo_1",
+    "inicio": 246,
+    "fin": 248,
     "texto": "91",
     "valor": 91.0,
     "hecho": "uplift_pct_del_maximo",
     "ok": true
    },
    {
-    "parrafo": "parrafo_2",
-    "inicio": 75,
-    "fin": 77,
+    "parrafo": "parrafo_1",
+    "inicio": 291,
+    "fin": 293,
     "texto": "64",
     "valor": 64.0,
     "hecho": "clasico_pct_del_maximo",
     "ok": true
    },
    {
-    "parrafo": "parrafo_2",
-    "inicio": 131,
-    "fin": 133,
+    "parrafo": "parrafo_1",
+    "inicio": 308,
+    "fin": 310,
     "texto": "37",
     "valor": 37.0,
     "hecho": "clasico_pct_seguros",
@@ -151,8 +151,8 @@
    },
    {
     "parrafo": "parrafo_2",
-    "inicio": 166,
-    "fin": 176,
+    "inicio": 30,
+    "fin": 40,
     "texto": "2026-12-16",
     "valor": "2026-12-16",
     "hecho": "fecha_mercado",
@@ -160,8 +160,8 @@
    },
    {
     "parrafo": "parrafo_2",
-    "inicio": 212,
-    "fin": 217,
+    "inicio": 63,
+    "fin": 68,
     "texto": "75.29",
     "valor": 75.29,
     "hecho": "tasa_promedio_mercado_pct",
@@ -169,20 +169,29 @@
    },
    {
     "parrafo": "parrafo_2",
-    "inicio": 259,
-    "fin": 264,
+    "inicio": 110,
+    "fin": 115,
     "texto": "34.33",
     "valor": 34.33,
     "hecho": "tasa_mas_barata_pct",
     "ok": true
    },
    {
-    "parrafo": "titular",
-    "inicio": 78,
-    "fin": 81,
+    "parrafo": "recomendacion_0",
+    "inicio": 31,
+    "fin": 34,
     "texto": "1.9",
     "valor": 1.9,
     "hecho": "efecto_experimento_pts",
+    "ok": true
+   },
+   {
+    "parrafo": "recomendacion_1",
+    "inicio": 101,
+    "fin": 104,
+    "texto": "2.0",
+    "valor": 2.0,
+    "hecho": "opt_out_veces",
     "ok": true
    }
   ]
@@ -194,16 +203,15 @@
    "cifras_sin_respaldo": []
   }
  ],
- "titular": "La campaña elevó la activación, con mayor opt-out y un efecto experimental de 1.9 puntos",
+ "titular": "La campaña muestra un efecto experimental positivo, junto con mayor opt-out que el control",
  "parrafos": [
-  "En una ventana de 90 días y con un control diseñado en 10%, el efecto del experimento fue de 1.9 puntos. La activación fue de 20.3% en la campaña y de 18.4% en el control.",
-  "El opt-out fue de 2.2% en la campaña frente a 1.1% en el control, equivalente a 2.0 veces. No se observó un cambio significativo en mora. La estimación ingenua asociada a ejecutivos fue de 14.7 puntos; la corregida, de 2.8 puntos.",
-  "El uplift llegó a 91% del máximo, mientras que el resultado clásico fue de 64% del máximo y el indicador clásico de seguros fue de 37%. Como referencia de mercado al 2026-12-16, la tasa promedio reportada fue de 75.29% y la tasa más barata, de Bancom, fue de 34.33%.",
-  "recomendaciones"
+  "En una ventana de 90 días y con un control diseñado de 10%, el experimento reporta un efecto de 1.9 puntos. La activación de campaña fue 20.3%, frente a 18.4% en control.",
+  "El opt-out de campaña fue 2.2%, frente a 1.1% en control, y se reporta como 2.0 veces. No se observó un cambio significativo en mora. Para ejecutivos, el indicador ingenuo fue 14.7 puntos y el corregido 2.8 puntos; el uplift reportado equivale a 91% del máximo. El producto clásico registra 64% del máximo y 37% en seguros.",
+  "Como referencia de mercado al 2026-12-16, la tasa promedio fue 75.29%; Bancom registra la tasa más barata, de 34.33%. Estas referencias aportan contexto para revisar el posicionamiento de la tarjeta."
  ],
  "recomendaciones": [
-  "Mantener la medición con grupo de control y priorizar la estimación corregida al evaluar el aporte de ejecutivos.",
-  "Revisar el opt-out por segmento y canal, y monitorear su evolución junto con la activación y la mora.",
-  "Evaluar el posicionamiento de la tarjeta frente a las tasas de mercado reportadas, considerando por separado los resultados de uplift y los indicadores clásicos."
+  "Usar el efecto experimental de 1.9 puntos como referencia para evaluar la campaña y comunicar por separado el indicador ingenuo y el corregido para ejecutivos.",
+  "Monitorear el opt-out de campaña y la mora en próximas revisiones, dado que el opt-out reportado fue 2.0 veces el del control y no hubo cambio significativo en mora.",
+  "Revisar el posicionamiento de la tarjeta frente a las referencias de mercado y los indicadores reportados para el producto clásico y seguros."
  ]
 }
